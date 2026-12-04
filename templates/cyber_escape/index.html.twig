@@ -38,14 +38,9 @@
                 <strong>CYBER SECURITY</strong>
             </div>
         </div>
-
-<<<<<<< HEAD
-        <a href="{{ path('app_cyber_escape_briefing') }}" class="start-button">
-=======
-        <a href="#level1" class="start-button">
->>>>>>> cyber-escape
-            START MISSION →
-        </a>
+<a href="{{ path('app_cyber_escape_briefing') }}" class="start-button">
+    START MISSION <span>→</span>
+</a>
 
         <p class="warning">
             AUTHORIZED PERSONNEL ONLY //
@@ -215,12 +210,50 @@
     color: #75838d;
 }
 
-.start-button, .answer-form button {
+/* START MISSION BUTTON */
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 32px;
+    margin-top: 35px;
+
+    background: transparent;
+    color: #00e5a0;
+    border: 1px solid #00e5a0;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    background: #00e5a0;
+    color: #06100d;
+    box-shadow: 0 0 12px #00e5a0, 0 0 30px rgba(0, 229, 160, 0.3);
+    transform: translateY(-3px);
+}
+
+.start-button span {
+    transition: transform 0.3s ease;
+}
+
+.start-button:hover span {
+    transform: translateX(6px);
+}
+
+/* ANSWER BUTTON */
+.answer-form button {
     display: inline-block;
     background: #00e5a0;
     color: #06100d;
     padding: 15px 30px;
-    text-decoration: none;
     border: none;
     font-weight: bold;
     cursor: pointer;
@@ -344,5 +377,38 @@
     }
 }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const navigation = performance.getEntriesByType('navigation')[0];
 
+    if (!navigation || navigation.type !== 'reload') {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            '{{ path('app_cyber_escape_reset_progress') }}',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    _token: '{{ csrf_token('reset_progress') }}'
+                })
+            }
+        );
+
+        if (response.ok) {
+            window.location.replace(
+                '{{ path('app_cyber_escape_enigmes') }}'
+            );
+        } else {
+            console.error('Challenge reset failed.');
+        }
+    } catch (error) {
+        console.error('Reset request failed:', error);
+    }
+});
+</script>
 {% endblock %}

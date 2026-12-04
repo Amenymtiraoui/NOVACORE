@@ -1,0 +1,154 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Cyber Escape | The Lost Archive{% endblock %}
+
+{% block body %}
+<div class="cyber-container">
+    <nav class="navbar">
+        <div class="logo">CYBER<span>ESCAPE</span></div>
+        <div class="nav-status">SYSTEM STATUS: <span>ONLINE</span></div>
+    </nav>
+
+    <main class="hero">
+        <div class="mission-label">CLASSIFIED MISSION // 001</div>
+
+        <h1>THE LOST <span>ARCHIVE</span></h1>
+
+        <p class="subtitle">
+            The museum's digital archives have been compromised.
+            Your mission is to investigate the attack, recover the
+            encrypted information and restore the system.
+        </p>
+
+        <div class="mission-info">
+            <div>
+                <small>DIFFICULTY</small>
+                <strong>INTERMEDIATE</strong>
+            </div>
+            <div>
+                <small>CHALLENGES</small>
+                <strong>03 LEVELS</strong>
+            </div>
+            <div>
+                <small>MISSION TYPE</small>
+                <strong>CYBER SECURITY</strong>
+            </div>
+        </div>
+
+        <a href="{{ path('app_cyber_escape_briefing') }}" class="start-button">
+            START MISSION <span>→</span>
+        </a>
+
+        <p class="warning">
+            AUTHORIZED PERSONNEL ONLY //
+            DIGITAL INVESTIGATION UNIT
+        </p>
+    </main>
+</div>
+
+<style>
+.cyber-container {
+    background: #080d12;
+    color: #e5edf5;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    border-bottom: 1px solid #1c3435;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span, .hero h1 span, .nav-status span {
+    color: #00e5a0;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.mission-label {
+    color: #00e5a0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.subtitle {
+    color: #a4b1bd;
+    line-height: 1.8;
+}
+
+.mission-info {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    margin: 45px 0;
+    flex-wrap: wrap;
+}
+
+.mission-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mission-info small {
+    color: #75838d;
+}
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px;
+    margin-top: 35px;
+    background: transparent;
+    color: #00e5a0;
+    border: 1px solid #00e5a0;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    background: #00e5a0;
+    color: #06100d;
+    box-shadow: 0 0 12px #00e5a0;
+    transform: translateY(-3px);
+}
+
+.start-button span {
+    transition: transform 0.3s ease;
+}
+
+.start-button:hover span {
+    transform: translateX(6px);
+}
+
+.warning {
+    color: #687782;
+    font-size: 11px;
+    margin-top: 35px;
+}
+</style>
+{% endblock %}

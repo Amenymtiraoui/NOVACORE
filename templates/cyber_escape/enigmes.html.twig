@@ -53,6 +53,11 @@
                     <span>DIFFICULTY: INTERMEDIATE</span>
                     <span>01 / 03</span>
                 </div>
+                
+                <a href="{{ path('app_cyber_escape_level1') }}"
+                   class="enigme-action">
+                    START INVESTIGATION <span>→</span>
+                </a>
             </article>
 
             <article class="enigme-card enigme-forensics">
@@ -82,25 +87,30 @@
             </article>
 
             <article class="enigme-card enigme-web">
-                <div class="enigme-card-top">
-                    <span class="enigme-number">03</span>
-                    <span class="enigme-status status-locked">COMING SOON</span>
-                </div>
+    <div class="enigme-card-top">
+        <span class="enigme-number">03</span>
+        <span class="enigme-status status-available">AVAILABLE</span>
+    </div>
 
-                <div class="enigme-icon">⌘</div>
-                <div class="enigme-category">WEB SECURITY</div>
-                <h2>The Vulnerable Gateway</h2>
+    <div class="enigme-icon">⌘</div>
+    <div class="enigme-category">WEB SECURITY — SQL INJECTION</div>
+    <h2>The Vulnerable Gateway</h2>
 
-                <p>
-                    Investigate a suspicious web application and discover
-                    the vulnerability threatening the museum's systems.
-                </p>
+    <p>
+        Investigate a vulnerable login interface, exploit an SQL Injection
+        weakness in this educational simulation, and recover the access flag.
+    </p>
 
-                <div class="enigme-card-footer">
-                    <span>DIFFICULTY: ADVANCED</span>
-                    <span>03 / 03</span>
-                </div>
-            </article>
+    <div class="enigme-card-footer">
+        <span>DIFFICULTY: ADVANCED</span>
+        <span>03 / 03</span>
+    </div>
+
+    <a href="{{ path('app_cyber_escape_level2') }}"
+       class="enigme-action">
+        START CHALLENGE <span>→</span>
+    </a>
+</article>
 
         </section>
 

@@ -255,6 +255,39 @@
 
     </main>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const navigation = performance.getEntriesByType('navigation')[0];
 
+    if (!navigation || navigation.type !== 'reload') {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            '{{ path('app_cyber_escape_reset_progress') }}',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    _token: '{{ csrf_token('reset_progress') }}'
+                })
+            }
+        );
+
+        if (response.ok) {
+            window.location.replace(
+                '{{ path('app_cyber_escape_enigmes') }}'
+            );
+        } else {
+            console.error('Challenge reset failed.');
+        }
+    } catch (error) {
+        console.error('Reset request failed:', error);
+    }
+});
+</script>
 {% endblock %}
 

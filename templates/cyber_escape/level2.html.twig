@@ -191,5 +191,38 @@ button:hover { background: #00bd85; }
 .flag-panel > p { color: #00e5a0; font-family: monospace; font-size: 17px; }
 @media (max-width: 600px) { .challenge { margin: 20px 10px; padding: 15px; } }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const navigation = performance.getEntriesByType('navigation')[0];
 
+    if (!navigation || navigation.type !== 'reload') {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            '{{ path('app_cyber_escape_reset_progress') }}',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({
+                    _token: '{{ csrf_token('reset_progress') }}'
+                })
+            }
+        );
+
+        if (response.ok) {
+            window.location.replace(
+                '{{ path('app_cyber_escape_enigmes') }}'
+            );
+        } else {
+            console.error('Challenge reset failed.');
+        }
+    } catch (error) {
+        console.error('Reset request failed:', error);
+    }
+});
+</script>
 {% endblock %}

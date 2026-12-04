@@ -9,9 +9,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class CyberEscapeController extends AbstractController
 {
-    // LEVEL 01 - CRYPTOGRAPHY
-#[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
-public function index(Request $request): Response
+    #[Route('/cyber-escape/level1', name: 'app_cyber_escape_level1', methods: ['GET', 'POST'])]
+public function level1(Request $request): Response
 {
     $session = $request->getSession();
 
@@ -33,19 +32,24 @@ public function index(Request $request): Response
             $this->addFlash('level1_error', 'Incorrect answer. Try again!');
         }
 
-        return $this->redirectToRoute('app_cyber_escape');
+        return $this->redirectToRoute('app_cyber_escape_level1');
     }
 
     $success = !empty($session->getFlashBag()->get('level1_success'));
     $error = $session->getFlashBag()->get('level1_error')[0] ?? null;
 
-    return $this->render('cyber_escape/index.html.twig', [
+    return $this->render('cyber_escape/level1.html.twig', [
         'success' => $success,
         'error' => $error,
         'level1_completed' => $session->get('level1_completed', false),
     ]);
 }
-
+// HOMEPAGE
+#[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET'])]
+public function index(): Response
+{
+    return $this->render('cyber_escape/home.html.twig');
+}
 
     // MISSION BRIEFING
     #[Route('/cyber-escape/briefing', name: 'app_cyber_escape_briefing')]
@@ -68,7 +72,7 @@ public function index(Request $request): Response
         $session = $request->getSession();
 
         if (!$session->get('level1_completed', false)) {
-            return $this->redirectToRoute('app_cyber_escape');
+            return $this->redirectToRoute('app_cyber_escape_level1');
         }
 
         $loginError = null;
@@ -142,5 +146,28 @@ public function index(Request $request): Response
             'level2_completed' => $session->get('level2_completed', false),
         ]);
     }
+// RESET ALL CHALLENGE PROGRESS
+#[Route('/cyber-escape/reset-progress', name: 'app_cyber_escape_reset_progress', methods: ['POST'])]
+public function resetProgress(Request $request): Response
+{
+    if (!$this->isCsrfTokenValid(
+        'reset_progress',
+        $request->request->get('_token', '')
+    )) {
+        return new Response('Invalid CSRF token', Response::HTTP_FORBIDDEN);
+    }
+
+    $session = $request->getSession();
+
+    $session->remove('level1_completed');
+    $session->remove('level2_login_success');
+    $session->remove('level2_completed');
+    $session->remove('forensics_stage');
+
+    $session->getFlashBag()->clear();
+
+    return new Response('', Response::HTTP_NO_CONTENT);
+}
+
 }
 
