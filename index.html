@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fr" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée des réussites de l'Humanité</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#16205b">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true"></span><b data-i="brand"></b></div>
+<div class="tools"><span id="net" role="status"></span>
+<select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="ar">العربية</option></select></div></header>
+<main class="wrap"><div class="intro"><h1 data-i="title"></h1><p class="sub" data-i="sub"></p><p id="stats"></p></div>
+<div id="chat" aria-live="polite"></div></main>
+<div class="dock"><div class="wrap"><div id="replies" class="chips"></div>
+<form id="f" role="search" autocomplete="off"><input id="q" type="search" required aria-label="Question"><button id="mic" type="button" aria-label="Dictée">🎤</button><button id="go" type="submit" data-i="go"></button></form>
+<div class="foot"><small data-i="priv"></small><button id="clear" type="button"></button></div></div></div>
+<script src="app.js"></script></body></html>
