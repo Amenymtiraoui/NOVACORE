@@ -1,3 +1,4 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Mission Board | CyberEscape{% endblock %}
@@ -17,7 +18,7 @@
         <h1>THE INVESTIGATION BOARD</h1>
 
         <p class="enigmes-intro">
-            Three security challenges stand between you and the recovery
+            Six security challenges stand between you and the recovery
             of humanity's digital memory. Complete each investigation
             to restore the museum archive.
         </p>
@@ -25,51 +26,197 @@
         <div class="enigmes-progress">
             <div class="enigmes-progress-info">
                 <span>MISSION PROGRESS</span>
-                <span>0 / 3 CHALLENGES COMPLETED</span>
+                <span>{{ completedCount }} / 6 CHALLENGES COMPLETED</span>
             </div>
             <div class="enigmes-progress-track">
-                <div class="enigmes-progress-fill"></div>
+                <div class="enigmes-progress-fill"
+                     style="width: {{ (completedCount / 6 * 100)|round }}%;">
+                </div>
             </div>
         </div>
 
         <section class="enigmes-grid">
 
+            {# LEVEL 1 - CRYPTOGRAPHY #}
             <article class="enigme-card enigme-crypto">
                 <div class="enigme-card-top">
                     <span class="enigme-number">01</span>
-                    <span class="enigme-status status-pending">INTEGRATION PENDING</span>
+                    {% if completed.level1 %}
+                        <span class="enigme-status status-available">COMPLETED</span>
+                    {% else %}
+                        <span class="enigme-status status-available">AVAILABLE</span>
+                    {% endif %}
                 </div>
 
                 <div class="enigme-icon">⌘</div>
                 <div class="enigme-category">CRYPTOGRAPHY</div>
                 <h2>The Encrypted Archive</h2>
-
                 <p>
-                    A protected message was discovered in the museum's
-                    database. Decode it to reveal the first clue.
+                    Decode the protected message discovered in the museum's
+                    database to reveal the first clue.
                 </p>
 
                 <div class="enigme-card-footer">
                     <span>DIFFICULTY: INTERMEDIATE</span>
-                    <span>01 / 03</span>
+                    <span>01 / 06</span>
                 </div>
-                
-                <a href="{{ path('app_cyber_escape_level1') }}"
-                   class="enigme-action">
-                    START INVESTIGATION <span>→</span>
+
+                <a href="{{ path('app_cyber_escape_level1') }}" class="enigme-action">
+                    {% if completed.level1 %}START  CHALLENGE{% else %}START INVESTIGATION{% endif %}
+                    <span>→</span>
                 </a>
             </article>
 
+            {# LEVEL 2 - SQL INJECTION #}
+<article class="enigme-card enigme-web">
+    <div class="enigme-card-top">
+        <span class="enigme-number">02</span>
+        {% if completed.level2 %}
+            <span class="enigme-status status-available">COMPLETED</span>
+        {% else %}
+            <span class="enigme-status status-available">AVAILABLE</span>
+        {% endif %}
+    </div>
+
+    <div class="enigme-icon">⌘</div>
+    <div class="enigme-category">WEB SECURITY — SQL INJECTION</div>
+    <h2>The Vulnerable Gateway</h2>
+    <p>
+        Investigate a vulnerable login interface, exploit an SQL
+        Injection weakness, and recover the access flag.
+    </p>
+
+    <div class="enigme-card-footer">
+        <span>DIFFICULTY: ADVANCED</span>
+        <span>02 / 06</span>
+    </div>
+
+    <a href="{{ path('app_cyber_escape_level2') }}" class="enigme-action">
+        START INVESTIGATION
+        <span>→</span>
+    </a>
+</article>
+
+            {# LEVEL 3 - REVERSE ENGINEERING #}
+            <article class="enigme-card">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">03</span>
+                    {% if completed.level3 %}
+                        <span class="enigme-status status-available">COMPLETED</span>
+                    {% else %}
+                        <span class="enigme-status status-available">AVAILABLE</span>
+                    {% endif %}
+                </div>
+
+                <div class="enigme-icon">⌘</div>
+                <div class="enigme-category">REVERSE ENGINEERING</div>
+                <h2>The Hidden Algorithm</h2>
+                <p>
+                    Analyze a JavaScript verification algorithm, understand
+                    its transformations, and recover the secret password.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: ADVANCED</span>
+                    <span>03 / 06</span>
+                </div>
+
+                <a href="{{ path('app_cyber_escape_level3') }}" class="enigme-action">
+                    {% if completed.level3 %}REPLAY CHALLENGE{% else %}START CHALLENGE{% endif %}
+                    <span>→</span>
+                </a>
+            </article>
+
+            {# LEVEL 4 - BUFFER OVERFLOW #}
+            <article class="enigme-card">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">04</span>
+                    {% if completed.level4 %}
+                        <span class="enigme-status status-available">COMPLETED</span>
+                    {% elseif completed.level3 %}
+                        <span class="enigme-status status-available">AVAILABLE</span>
+                    {% else %}
+                        <span class="enigme-status status-locked">LOCKED</span>
+                    {% endif %}
+                </div>
+
+                <div class="enigme-icon">⌘</div>
+                <div class="enigme-category">PWN — BUFFER OVERFLOW</div>
+                <h2>Memory Corruption</h2>
+                <p>
+                    Exploit a simulated buffer overflow by overwriting
+                    an adjacent memory value to obtain administrator access.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: ADVANCED</span>
+                    <span>04 / 06</span>
+                </div>
+
+                {% if completed.level3 %}
+                    <a href="{{ path('app_cyber_escape_level4') }}" class="enigme-action">
+                        {% if completed.level4 %}REPLAY CHALLENGE{% else %}START INVESTIGATION{% endif %}
+                        <span>→</span>
+                    </a>
+                {% else %}
+                    <span class="enigme-action" style="opacity:.45;cursor:not-allowed;border-color:#87939d;color:#87939d;">
+                        START INVESTIGATION
+                    </span>
+                {% endif %}
+            </article>
+
+            {# LEVEL 5 - NETWORK SECURITY #}
+            <article class="enigme-card">
+                <div class="enigme-card-top">
+                    <span class="enigme-number">05</span>
+                    {% if completed.level5 %}
+                        <span class="enigme-status status-available">COMPLETED</span>
+                    {% elseif completed.level4 %}
+                        <span class="enigme-status status-available">AVAILABLE</span>
+                    {% else %}
+                        <span class="enigme-status status-locked">LOCKED</span>
+                    {% endif %}
+                </div>
+
+                <div class="enigme-icon">⌘</div>
+                <div class="enigme-category">NETWORK SECURITY</div>
+                <h2>Intercepted Traffic</h2>
+                <p>
+                    Analyze a packet trace, identify the intruder's IP address,
+                    and recover the stolen FTP credentials.
+                </p>
+
+                <div class="enigme-card-footer">
+                    <span>DIFFICULTY: INTERMEDIATE</span>
+                    <span>05 / 06</span>
+                </div>
+
+                {% if completed.level4 %}
+                    <a href="{{ path('app_cyber_escape_level5') }}" class="enigme-action">
+                        {% if completed.level5 %}START INVESTIGATION{% else %}START CHALLENGE{% endif %}
+                        <span>→</span>
+                    </a>
+                {% else %}
+                    <span class="enigme-action" style="opacity:.45;cursor:not-allowed;border-color:#87939d;color:#87939d;">
+                        START INVESTIGATION
+                    </span>
+                {% endif %}
+            </article>
+
+            {# DIGITAL FORENSICS #}
             <article class="enigme-card enigme-forensics">
                 <div class="enigme-card-top">
-                    <span class="enigme-number">02</span>
-                    <span class="enigme-status status-available">AVAILABLE FOR TESTING</span>
+                    <span class="enigme-number">06</span>
+                    {% if completed.forensics %}
+                        <span class="enigme-status status-available">COMPLETED</span>
+                    {% else %}
+                        <span class="enigme-status status-available">AVAILABLE</span>
+                    {% endif %}
                 </div>
 
                 <div class="enigme-icon">⌕</div>
                 <div class="enigme-category">DIGITAL FORENSICS</div>
                 <h2>Traces of an Intrusion</h2>
-
                 <p>
                     Analyze suspicious server logs, identify the compromised
                     account, and recover the archive's secret key.
@@ -77,47 +224,21 @@
 
                 <div class="enigme-card-footer">
                     <span>DIFFICULTY: INTERMEDIATE</span>
-                    <span>02 / 03</span>
+                    <span>06 / 06</span>
                 </div>
 
-                <a href="{{ path('app_cyber_escape_forensics') }}"
-                   class="enigme-action">
-                    START INVESTIGATION <span>→</span>
+                <a href="{{ path('app_cyber_escape_forensics') }}" class="enigme-action">
+                    {% if completed.forensics %}START INVESTIGATION{% else %}START INVESTIGATION{% endif %}
+                    <span>→</span>
                 </a>
             </article>
 
-            <article class="enigme-card enigme-web">
-    <div class="enigme-card-top">
-        <span class="enigme-number">03</span>
-        <span class="enigme-status status-available">AVAILABLE</span>
-    </div>
-
-    <div class="enigme-icon">⌘</div>
-    <div class="enigme-category">WEB SECURITY — SQL INJECTION</div>
-    <h2>The Vulnerable Gateway</h2>
-
-    <p>
-        Investigate a vulnerable login interface, exploit an SQL Injection
-        weakness in this educational simulation, and recover the access flag.
-    </p>
-
-    <div class="enigme-card-footer">
-        <span>DIFFICULTY: ADVANCED</span>
-        <span>03 / 03</span>
-    </div>
-
-    <a href="{{ path('app_cyber_escape_level2') }}"
-       class="enigme-action">
-        START CHALLENGE <span>→</span>
-    </a>
-</article>
-
         </section>
 
-        <a href="{{ path('app_cyber_escape_briefing') }}"
-           class="enigmes-back">
+        <a href="{{ path('app_cyber_escape_briefing') }}" class="enigmes-back">
             ← BACK TO MISSION BRIEFING
         </a>
     </main>
 </div>
 {% endblock %}
+
