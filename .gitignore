@@ -2,21 +2,9 @@
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php
-/.env.local.prod
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
 /public/bundles/
 /var/
 /vendor/
 ###< symfony/framework-bundle ###
-
-###> symfony/asset-mapper ###
-/public/assets/
-/assets/vendor/*
-!/assets/vendor/bootstrap/
-###< symfony/asset-mapper ###
-
-###> phpunit/phpunit ###
-/phpunit.xml
-/.phpunit.cache/
-###< phpunit/phpunit ###
