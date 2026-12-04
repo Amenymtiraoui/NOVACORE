@@ -10,37 +10,42 @@ use Symfony\Component\Routing\Attribute\Route;
 final class CyberEscapeController extends AbstractController
 {
     // LEVEL 01 - CRYPTOGRAPHY
-    #[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
-    public function index(Request $request): Response
-    {
-        $session = $request->getSession();
+#[Route('/cyber-escape', name: 'app_cyber_escape', methods: ['GET', 'POST'])]
+public function index(Request $request): Response
+{
+    $session = $request->getSession();
 
-        $success = false;
-        $error = null;
+    if ($request->isMethod('POST')) {
+        $answer = strtoupper(trim(
+            $request->request->get('answer', '')
+        ));
 
-        if ($request->isMethod('POST')) {
-            $answer = strtoupper(trim(
-                $request->request->get('answer', '')
-            ));
+        $token = $request->request->get('_token', '');
 
-            $token = $request->request->get('_token', '');
+        if (!$this->isCsrfTokenValid('level1', $token)) {
+            $this->addFlash('level1_error', 'Invalid security token.');
 
-            if (!$this->isCsrfTokenValid('level1', $token)) {
-                $error = 'Invalid security token.';
-            } elseif ($answer === 'SECRET CODE') {
-                $session->set('level1_completed', true);
-                $success = true;
-            } else {
-                $error = 'Incorrect answer. Try again!';
-            }
+        } elseif ($answer === 'SECRET CODE') {
+            $session->set('level1_completed', true);
+            $this->addFlash('level1_success', 'ok');
+
+        } else {
+            $this->addFlash('level1_error', 'Incorrect answer. Try again!');
         }
 
-        return $this->render('cyber_escape/index.html.twig', [
-            'success' => $success,
-            'error' => $error,
-            'level1_completed' => $session->get('level1_completed', false),
-        ]);
+        return $this->redirectToRoute('app_cyber_escape');
     }
+
+    $success = !empty($session->getFlashBag()->get('level1_success'));
+    $error = $session->getFlashBag()->get('level1_error')[0] ?? null;
+
+    return $this->render('cyber_escape/index.html.twig', [
+        'success' => $success,
+        'error' => $error,
+        'level1_completed' => $session->get('level1_completed', false),
+    ]);
+}
+
 
     // MISSION BRIEFING
     #[Route('/cyber-escape/briefing', name: 'app_cyber_escape_briefing')]
