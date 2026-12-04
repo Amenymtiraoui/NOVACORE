@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ salle.nom }} — Musée de l'Humanité{% endblock %}
+{% block description %}{{ salle.description }}{% endblock %}
+
+{% block body %}
+{% set couleur = salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? salle.couleur : '#7DA9FF' %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_salles') }}">Les salles</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ salle.nom }}</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head mh-page-head--salle" style="--salle-color: {{ couleur }}">
+        <span class="mh-eyebrow">Salle</span>
+        <h1>{{ salle.nom }}</h1>
+        <p class="mh-lead">{{ salle.description }}</p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--salle">{{ salle.oeuvres|length }} œuvre{{ salle.oeuvres|length > 1 ? 's' : '' }}</span>
+            <span class="mh-badge">Classées par année</span>
+        </p>
+    </header>
+
+    <section aria-labelledby="oeuvres-titre">
+        <h2 id="oeuvres-titre">Les œuvres de cette salle</h2>
+
+        {% if oeuvres|length %}
+            <div class="mh-grid">
+                {% for oeuvre in oeuvres %}
+                    {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">Cette salle n'expose encore aucune œuvre.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="suite-titre">
+        <div class="mh-panel">
+            <h2 id="suite-titre">Continuer la visite</h2>
+            <p>
+                Une salle ne se suffit pas à elle-même&nbsp;: les réussites s'y
+                répondent d'un bout à l'autre du musée.
+            </p>
+            <div class="mh-hero__actions">
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_salles') }}">Toutes les salles</a>
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_frise') }}">La frise chronologique</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

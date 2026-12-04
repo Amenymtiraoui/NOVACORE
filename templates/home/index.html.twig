@@ -1,0 +1,338 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Musée de l'Humanité — les réussites de 2006 à 2046{% endblock %}
+{% block description %}Nous avons voyagé en 2046, nous sommes revenus en 2026. Un musée en ligne des inventions, découvertes et innovations humaines.{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    {# -- 1. ACCUEIL ---------------------------------------------------- #}
+    <section class="mh-hero mh-hero--accueil" aria-labelledby="hero-titre">
+        <div class="mh-hero__inner">
+
+            <div class="mh-hero__content">
+                <span class="mh-eyebrow">2006 — 2046 · Voyage dans le temps</span>
+                <h1 class="mh-hero__title" id="hero-titre">
+                    Le musée des réussites<br>de l'Humanité
+                </h1>
+                <p class="mh-hero__lead">
+                    Nous avons voyagé en 2046 et ramené nos souvenirs.
+                    Ils s'effacent. Explorez-les avant qu'il ne soit trop tard.
+                </p>
+                <div class="mh-hero__actions">
+                    <a class="mh-btn mh-btn--primary" href="{{ path('app_salles') }}">Entrer dans le musée</a>
+                    <a class="mh-btn mh-btn--secondary" href="{{ path('app_souvenirs') }}">Les souvenirs qui s'effacent</a>
+                </div>
+                <p class="mh-hero__note">
+                    Trente-sept œuvres sont des faits sourcés. Dix-huit sont
+                    marquées «&nbsp;Imaginé&nbsp;». Le musée vous dit toujours
+                    laquelle est laquelle.
+                </p>
+            </div>
+
+            {# Visuel : le voyage temporel et les six salles, en palette de nuit #}
+            <div class="mh-hero__visual" aria-hidden="true">
+                <svg class="mh-hero__svg" viewBox="0 0 540 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="ha-glow" cx="50%" cy="45%" r="52%">
+                            <stop offset="0%"   stop-color="#3D6BD6" stop-opacity="0.30"/>
+                            <stop offset="60%"  stop-color="#3D6BD6" stop-opacity="0.08"/>
+                            <stop offset="100%" stop-color="#3D6BD6" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="ha-warm" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%"   stop-color="#FFC845" stop-opacity="0.26"/>
+                            <stop offset="100%" stop-color="#FFC845" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="ha-core" cx="50%" cy="40%" r="60%">
+                            <stop offset="0%"   stop-color="#1E2E4D"/>
+                            <stop offset="100%" stop-color="#0B1220"/>
+                        </radialGradient>
+                        <linearGradient id="ha-fade" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="74%"  stop-color="white"/>
+                            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                        </linearGradient>
+                        <mask id="ha-mask">
+                            <rect width="540" height="500" fill="url(#ha-fade)"/>
+                        </mask>
+                        <pattern id="ha-grid" x="0" y="0" width="27" height="27" patternUnits="userSpaceOnUse">
+                            <path d="M27 0H0V27" fill="none" stroke="#7DA9FF" stroke-width="0.6" opacity="0.14"/>
+                        </pattern>
+                        <filter id="ha-blur" x="-40%" y="-40%" width="180%" height="180%">
+                            <feGaussianBlur stdDeviation="9"/>
+                        </filter>
+                    </defs>
+
+                    <rect width="540" height="500" fill="url(#ha-grid)"/>
+                    <ellipse cx="270" cy="215" rx="250" ry="230" fill="url(#ha-glow)"/>
+                    <ellipse cx="395" cy="140" rx="140" ry="120" fill="url(#ha-warm)"/>
+
+                    {# Orbites #}
+                    <circle cx="270" cy="222" r="188" fill="none" stroke="#7DA9FF" stroke-width="1"   stroke-dasharray="4 12" opacity="0.30"/>
+                    <circle cx="270" cy="222" r="140" fill="none" stroke="#FFC845" stroke-width="1"   stroke-dasharray="2 10" opacity="0.22"/>
+                    <circle cx="270" cy="222" r="92"  fill="none" stroke="#C8B6FF" stroke-width="1.2" stroke-dasharray="3 8"  opacity="0.34"/>
+
+                    {# -- Les six salles, à la couleur de leur salle -- #}
+
+                    {# Santé #}
+                    <g>
+                        <circle cx="130" cy="100" r="30" fill="#7BE3C0" opacity="0.28" filter="url(#ha-blur)"/>
+                        <circle cx="130" cy="100" r="26" fill="#0B1220" stroke="#7BE3C0" stroke-width="2"/>
+                        <path d="M124 92 Q130 100 136 108 M136 92 Q130 100 124 108" fill="none" stroke="#7BE3C0" stroke-width="1.8" stroke-linecap="round"/>
+                        <text x="130" y="116" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#7BE3C0" letter-spacing="0.08em">SANTÉ</text>
+                    </g>
+
+                    {# Climat #}
+                    <g>
+                        <circle cx="410" cy="108" r="30" fill="#86E1FC" opacity="0.26" filter="url(#ha-blur)"/>
+                        <circle cx="410" cy="108" r="26" fill="#0B1220" stroke="#86E1FC" stroke-width="2"/>
+                        <circle cx="410" cy="101" r="7" fill="none" stroke="#86E1FC" stroke-width="1.6"/>
+                        <line x1="410" y1="90" x2="410" y2="87" stroke="#86E1FC" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="421" y1="101" x2="424" y2="101" stroke="#86E1FC" stroke-width="1.4" stroke-linecap="round"/>
+                        <line x1="399" y1="101" x2="396" y2="101" stroke="#86E1FC" stroke-width="1.4" stroke-linecap="round"/>
+                        <text x="410" y="126" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#86E1FC" letter-spacing="0.08em">CLIMAT</text>
+                    </g>
+
+                    {# Espace #}
+                    <g>
+                        <circle cx="440" cy="258" r="30" fill="#C8B6FF" opacity="0.28" filter="url(#ha-blur)"/>
+                        <circle cx="440" cy="258" r="26" fill="#0B1220" stroke="#C8B6FF" stroke-width="2"/>
+                        <circle cx="440" cy="250" r="7" fill="none" stroke="#C8B6FF" stroke-width="1.6"/>
+                        <circle cx="450" cy="244" r="2.5" fill="#C8B6FF"/>
+                        <circle cx="435" cy="242" r="1.5" fill="#C8B6FF" opacity="0.7"/>
+                        <text x="440" y="276" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" font-weight="700" fill="#C8B6FF" letter-spacing="0.08em">ESPACE</text>
+                    </g>
+
+                    {# Numérique #}
+                    <g>
+                        <circle cx="370" cy="338" r="30" fill="#FF9ECD" opacity="0.26" filter="url(#ha-blur)"/>
+                        <circle cx="370" cy="338" r="24" fill="#0B1220" stroke="#FF9ECD" stroke-width="2"/>
+                        <rect x="362" y="331" width="16" height="12" rx="2" fill="none" stroke="#FF9ECD" stroke-width="1.5"/>
+                        <line x1="366" y1="334" x2="366" y2="340" stroke="#FF9ECD" stroke-width="1"/>
+                        <line x1="370" y1="334" x2="370" y2="340" stroke="#FF9ECD" stroke-width="1"/>
+                        <line x1="374" y1="334" x2="374" y2="340" stroke="#FF9ECD" stroke-width="1"/>
+                        <text x="370" y="354" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6.5" font-weight="700" fill="#FF9ECD" letter-spacing="0.08em">NUMÉRIQUE</text>
+                    </g>
+
+                    {# Solidarité #}
+                    <g>
+                        <circle cx="130" cy="330" r="30" fill="#FFB38A" opacity="0.26" filter="url(#ha-blur)"/>
+                        <circle cx="130" cy="330" r="24" fill="#0B1220" stroke="#FFB38A" stroke-width="2"/>
+                        <circle cx="126" cy="323" r="4" fill="none" stroke="#FFB38A" stroke-width="1.5"/>
+                        <circle cx="134" cy="323" r="4" fill="none" stroke="#FFB38A" stroke-width="1.5"/>
+                        <path d="M120 338 Q126 332 130 335 Q134 332 140 338" fill="none" stroke="#FFB38A" stroke-width="1.5" stroke-linecap="round"/>
+                        <text x="130" y="348" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6" font-weight="700" fill="#FFB38A" letter-spacing="0.08em">SOLIDARITÉ</text>
+                    </g>
+
+                    {# Hasards #}
+                    <g>
+                        <circle cx="80" cy="225" r="30" fill="#D9F99D" opacity="0.24" filter="url(#ha-blur)"/>
+                        <circle cx="80" cy="225" r="24" fill="#0B1220" stroke="#D9F99D" stroke-width="2"/>
+                        <circle cx="80" cy="219" r="6" fill="none" stroke="#D9F99D" stroke-width="1.6"/>
+                        <line x1="77" y1="225" x2="83" y2="225" stroke="#D9F99D" stroke-width="1.4"/>
+                        <line x1="78" y1="227" x2="82" y2="227" stroke="#D9F99D" stroke-width="1.4"/>
+                        <line x1="80" y1="213" x2="80" y2="210" stroke="#D9F99D" stroke-width="1.2" stroke-linecap="round"/>
+                        <text x="80" y="244" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" font-weight="700" fill="#D9F99D" letter-spacing="0.08em">HASARD</text>
+                    </g>
+
+                    {# -- Le nœud central : nous sommes ici, en 2026 -- #}
+                    <g>
+                        <circle cx="270" cy="222" r="62" fill="#FFC845" opacity="0.22" filter="url(#ha-blur)"/>
+                        <circle cx="270" cy="222" r="52" fill="url(#ha-core)" stroke="#FFC845" stroke-width="2.5"/>
+                        <circle cx="270" cy="222" r="40" fill="none" stroke="#FFC845" stroke-width="1" opacity="0.35"/>
+                        <text x="270" y="212" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="12" font-weight="600" fill="#F1F5F9">Nous sommes</text>
+                        <text x="270" y="230" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="24" font-weight="700" fill="#FFC845">ici</text>
+                        <text x="270" y="245" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="700" fill="#F1F5F9" opacity="0.7" letter-spacing="0.16em">2026</text>
+                    </g>
+
+                    {# -- Le nœud de 2046 : le futur, encore flou -- #}
+                    <g>
+                        <circle cx="395" cy="140" r="34" fill="#C8B6FF" opacity="0.22" filter="url(#ha-blur)"/>
+                        <circle cx="395" cy="140" r="30" fill="#0B1220" stroke="#C8B6FF" stroke-width="2.5" stroke-dasharray="5 4"/>
+                        <text x="395" y="137" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="20" font-weight="700" fill="#C8B6FF">2046</text>
+                        <text x="395" y="152" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="#C8B6FF" opacity="0.75" letter-spacing="0.08em">le futur</text>
+                    </g>
+
+                    {# La flèche 2026 vers 2046 #}
+                    <line x1="318" y1="194" x2="360" y2="166" stroke="#FFC845" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.55"/>
+                    <polygon points="360,166 353,162 356,170" fill="#FFC845" opacity="0.55"/>
+
+                    {# -- La frise temporelle -- #}
+                    <g mask="url(#ha-mask)">
+                        <line x1="40" y1="440" x2="500" y2="440" stroke="#7DA9FF" stroke-width="1.5" opacity="0.35"/>
+                        <polygon points="500,440 492,435 492,445" fill="#7DA9FF" opacity="0.5"/>
+                        <line x1="40" y1="434" x2="40" y2="446" stroke="#7DA9FF" stroke-width="1.5" opacity="0.5"/>
+                        <text x="40" y="458" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="#A9B6CC">2006</text>
+                        <line x1="270" y1="431" x2="270" y2="449" stroke="#FFC845" stroke-width="2.5"/>
+                        <circle cx="270" cy="440" r="4.5" fill="#FFC845"/>
+                        <text x="270" y="463" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9.5" font-weight="700" fill="#FFC845">2026</text>
+                        <line x1="500" y1="434" x2="500" y2="446" stroke="#C8B6FF" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+                        <text x="496" y="458" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="#C8B6FF" opacity="0.7">2046</text>
+                        {# Les œuvres réelles #}
+                        <circle cx="75"  cy="440" r="2.5" fill="#7BE3C0" opacity="0.9"/>
+                        <circle cx="110" cy="440" r="2"   fill="#86E1FC" opacity="0.9"/>
+                        <circle cx="143" cy="440" r="3"   fill="#FFC845" opacity="0.95"/>
+                        <circle cx="175" cy="440" r="2"   fill="#C8B6FF" opacity="0.9"/>
+                        <circle cx="210" cy="440" r="2.5" fill="#FF9ECD" opacity="0.9"/>
+                        <circle cx="245" cy="440" r="2"   fill="#FFB38A" opacity="0.9"/>
+                        {# Les souvenirs de 2046, encore flous #}
+                        <circle cx="318" cy="440" r="2"   fill="#C8B6FF" opacity="0.45"/>
+                        <circle cx="354" cy="440" r="2.5" fill="#C8B6FF" opacity="0.35"/>
+                        <circle cx="390" cy="440" r="2"   fill="#C8B6FF" opacity="0.25"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        {# Les chiffres du musée #}
+        <dl class="mh-stats mh-stats--hero">
+            <div class="mh-stat">
+                <dd class="mh-stat__value">{{ stats.oeuvres }}</dd>
+                <dt class="mh-stat__label">Œuvres exposées</dt>
+            </div>
+            <div class="mh-stat">
+                <dd class="mh-stat__value">{{ stats.salles }}</dd>
+                <dt class="mh-stat__label">Salles thématiques</dt>
+            </div>
+            <div class="mh-stat">
+                <dd class="mh-stat__value">{{ stats.reelles }}</dd>
+                <dt class="mh-stat__label">Faits réels, sourcés</dt>
+            </div>
+            <div class="mh-stat">
+                <dd class="mh-stat__value">{{ stats.imaginees }}</dd>
+                <dt class="mh-stat__label">Souvenirs de 2046</dt>
+            </div>
+        </dl>
+    </section>
+
+    {# -- 2. LE RÉCIT --------------------------------------------------- #}
+    <section class="mh-section" aria-labelledby="recit-titre">
+        <div class="mh-section__head">
+            <span class="mh-eyebrow">Le voyage</span>
+            <h2 id="recit-titre">Trois étapes, quarante ans</h2>
+            <p class="mh-lead">
+                Le musée se parcourt comme une chronologie. On part de 2046, on
+                revient en 2026, et l'on comprend ce qui, entre les deux, a été
+                construit par des mains humaines.
+            </p>
+        </div>
+
+        <ol class="mh-recit">
+            <li class="mh-recit__step">
+                <span class="mh-recit__index" aria-hidden="true">1</span>
+                <div class="mh-recit__content">
+                    <h3 class="mh-recit__titre">2046 — le départ</h3>
+                    <p class="mh-recit__texte">
+                        Nous avons voyagé en 2046 et vu ce qui fonctionnerait :
+                        des arbres qui fabriquent leur propre oxygène, une
+                        entente entre les peuples, des machines qui savent
+                        lire une intention avant qu'elle ne soit dite.
+                    </p>
+                    <a class="mh-recit__lien" href="{{ path('app_souvenirs') }}">Voir les eighteen souvenirs</a>
+                </div>
+            </li>
+
+            <li class="mh-recit__step">
+                <span class="mh-recit__index" aria-hidden="true">2</span>
+                <div class="mh-recit__content">
+                    <h3 class="mh-recit__titre">2026 — le retour</h3>
+                    <p class="mh-recit__texte">
+                        Nous sommes revenus avec des souvenirs de choses qui
+                        n'ont pas encore eu lieu. Trente-sept œuvres, en
+                        revanche, ont déjà eu lieu : chacune porte sa source,
+                        datée et vérifiable.
+                    </p>
+                    <a class="mh-recit__lien" href="{{ path('app_frise') }}">Parcourir la frise</a>
+                </div>
+            </li>
+
+            <li class="mh-recit__step">
+                <span class="mh-recit__index" aria-hidden="true">3</span>
+                <div class="mh-recit__content">
+                    <h3 class="mh-recit__titre">L'oubli — ce qui reste</h3>
+                    <p class="mh-recit__texte">
+                        Ce qui n'est pas écrit s'efface. Alors on écrit : une
+                        source par œuvre, une mention «&nbsp;Imaginé&nbsp;» par
+                        fiction, et une page qui dit ce qui reste à vérifier.
+                    </p>
+                    <a class="mh-recit__lien" href="{{ path('app_a_propos') }}">À propos et crédits</a>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    {# -- 3. LES SIX SALLES --------------------------------------------- #}
+    <section class="mh-section" aria-labelledby="salles-titre">
+        <div class="mh-section__head mh-section__head--row">
+            <div>
+                <span class="mh-eyebrow">Le parcours</span>
+                <h2 id="salles-titre">Les six salles</h2>
+            </div>
+            <a class="mh-btn mh-btn--secondary mh-btn--sm" href="{{ path('app_salles') }}">Toutes les salles</a>
+        </div>
+
+        <div class="mh-salles-fan">
+            {% for salle in salles %}
+                {% include 'salle/_carte.html.twig' with {salle: salle} %}
+            {% endfor %}
+        </div>
+    </section>
+
+    {# -- 4. À LA UNE : les faits sourcés ------------------------------- #}
+    <section class="mh-section" aria-labelledby="vedettes-titre">
+        <div class="mh-section__head mh-section__head--row">
+            <div>
+                <span class="mh-eyebrow">Faits réels · 2006–2026</span>
+                <h2 id="vedettes-titre">À la une</h2>
+            </div>
+            <a class="mh-btn mh-btn--secondary mh-btn--sm" href="{{ path('app_recherche') }}">Tout rechercher</a>
+        </div>
+
+        <div class="mh-grid mh-grid--3">
+            {% for oeuvre in vedettes %}
+                {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre} %}
+            {% endfor %}
+        </div>
+    </section>
+
+    {# -- 5. LES SOUVENIRS DE 2046 -------------------------------------- #}
+    <section class="mh-section mh-section--souvenirs" aria-labelledby="souvenirs-titre">
+        <div class="mh-section__head mh-section__head--row">
+            <div>
+                <span class="mh-eyebrow">Fictions · 2027–2046</span>
+                <h2 id="souvenirs-titre">Ce que nos souvenirs nous disent</h2>
+                <p class="mh-lead">
+                    Dix-huit œuvres n'ont pas encore eu lieu. Elles sont marquées
+                    «&nbsp;Imaginé&nbsp;», et leur texte s'efface tant que vous ne
+                    l'avez pas mérité : à vous de les restaurer.
+                </p>
+            </div>
+            <a class="mh-btn mh-btn--primary mh-btn--sm" href="{{ path('app_souvenirs') }}">Jouer au quiz</a>
+        </div>
+
+        <div class="mh-grid mh-grid--3">
+            {% for oeuvre in souvenirs %}
+                {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre, flou: true} %}
+            {% endfor %}
+        </div>
+    </section>
+
+    {# -- 6. APPEL FINAL ------------------------------------------------ #}
+    <section class="mh-section mh-section--tight" aria-labelledby="cta-titre">
+        <div class="mh-panel mh-panel--accent mh-cta">
+            <span class="mh-eyebrow">À vous de jouer</span>
+            <h2 id="cta-titre">Un musée ne se visite pas, il se transmet</h2>
+            <p class="mh-lead">
+                Ces réussites sont le fait de millions de personnes qui n'ont
+                jamais lu une ligne de ce musée. À votre tour&nbsp;: qu'allez-vous
+                construire&nbsp;?
+            </p>
+            <div class="mh-hero__actions">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_salles') }}">Commencer la visite</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_souvenirs') }}">Les souvenirs qui s'effacent</a>
+                <a class="mh-btn mh-btn--ghost" href="{{ path('app_livre_dor') }}">Laisser un témoignage</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

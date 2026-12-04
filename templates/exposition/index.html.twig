@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Expositions — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Les galeries permanentes et les expositions éphémères du musée :
+    {{ permanentes|length }} exposition{{ permanentes|length > 1 ? 's' : '' }} permanente{{ permanentes|length > 1 ? 's' : '' }}
+    et {{ ephemeres|length }} éphémère{{ ephemeres|length > 1 ? 's' : '' }}.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Expositions</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Les galeries</span>
+        <h1>Ce qui est exposé</h1>
+        <p class="mh-lead">
+            Le musée n’a pas de galeries fixes : ce sont les œuvres qui font les
+            salles. Les expositions permanentes regroupent les pièces par thème,
+            les expositions éphémères rendez visite à une question précise.
+        </p>
+    </header>
+
+    <section aria-labelledby="permanentes-titre">
+        <h2 id="permanentes-titre">Expositions permanentes</h2>
+
+        {% if permanentes|length %}
+            <div class="mh-grid mh-grid--2">
+                {% for exposition in permanentes %}
+                    {% include 'exposition/_carte.html.twig' with {exposition: exposition} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">Aucune exposition permanente pour l’instant.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="ephemeres-titre">
+        <h2 id="ephemeres-titre">Expositions éphémères</h2>
+
+        {% if ephemeres|length %}
+            <div class="mh-grid mh-grid--2">
+                {% for exposition in ephemeres %}
+                    {% include 'exposition/_carte.html.twig' with {exposition: exposition} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">Aucune exposition éphémère pour l’instant.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="suite-expositions">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-expositions">Commencer par une œuvre</h2>
+            <p>
+                Une exposition se visite dans un ordre imposé. Une œuvre, non :
+                on arrive à elle par une date, une salle, un mot. La recherche du
+                musée croise tous ces chemins.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_recherche') }}">Rechercher</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_insolite') }}">La collection insolite</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion à l'administration — Musée de l'Humanité{% endblock %}
+{% block description %}Espace d'administration du Musée de l'Humanité : rez-de-chaussée, salles, expositions, visites et livre d'or.{% endblock %}
+
+{% block body %}
+<div class="mh-container mh-container--narrow">
+    <section class="mh-login" aria-labelledby="login-titre">
+        <div class="mh-login__panneau">
+            <span class="mh-eyebrow">Administration</span>
+            <h1 id="login-titre">Accéder au rez-de-chaussée</h1>
+            <p class="mh-lead">
+                Cet espace est réservé à l'équipe du musée : il permet de gérer
+                les salles, les œuvres, les expositions, les visites et le
+                livre d'or.
+            </p>
+
+            {% if error %}
+                <div class="mh-alert mh-alert--error" role="alert">
+                    <strong>Connexion refusée.</strong>
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                    {% if 'Too many failed login attempts' in error.messageKey %}
+                        Patientez quelques minutes avant de réessayer.
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_login') }}" class="mh-login__form">
+                {# Jeton CSRF : le pare-feu Symfony le refuse s'il est absent ou invalide. #}
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="email">Adresse e-mail</label>
+                    <input class="mh-form-control"
+                           type="email"
+                           id="email"
+                           name="email"
+                           value="{{ last_username }}"
+                           autocomplete="username"
+                           required
+                           autofocus>
+                </div>
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="password">Mot de passe</label>
+                    <input class="mh-form-control"
+                           type="password"
+                           id="password"
+                           name="password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <button type="submit" class="mh-btn mh-btn--primary mh-btn--block">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="mh-alert mh-alert--info mh-login__aide">
+                <strong>Compte de démonstration</strong>
+                <dl class="mh-login__identifiants">
+                    <dt>Adresse</dt>
+                    <dd><code>admin@musee-humanite.fr</code></dd>
+                    <dt>Mot de passe</dt>
+                    <dd><code>musee2026</code></dd>
+                </dl>
+            </div>
+
+            <p class="mh-login__retour">
+                <a href="{{ path('app_home') }}">← Retour à l'accueil du musée</a>
+            </p>
+        </div>
+    </section>
+</div>
+{% endblock %}

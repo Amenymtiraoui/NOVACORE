@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Le livre d’or — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Laissez un témoignage au musée. Les messages sont relus par l’équipe avant
+    d’être publiés.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Livre d’or</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">La parole aux visiteurs</span>
+        <h1>Le livre d’or</h1>
+        <p class="mh-lead">
+            Ce que le musée a laissé à celles et ceux qui l’ont traversé. Vos
+            mots rejoignent les leurs&nbsp;; ils sont relus avant d’être publiés.
+        </p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge">{{ nombre }} témoignage{{ nombre > 1 ? 's' : '' }} publié{{ nombre > 1 ? 's' : '' }}</span>
+        </p>
+    </header>
+
+    {% for message in app.flashes('succes') %}
+        <div class="mh-alert mh-alert--success" role="status">{{ message }}</div>
+    {% endfor %}
+
+    <div class="mh-livre-dor">
+        <section aria-labelledby="temoignages-titre">
+            <h2 id="temoignages-titre">Les témoignages publiés</h2>
+
+            {% if temoignages|length %}
+                <ul class="mh-temoignages">
+                    {% for temoignage in temoignages %}
+                        <li class="mh-temoignage">
+                            <blockquote class="mh-temoignage__citation">
+                                <p>{{ temoignage.message }}</p>
+                            </blockquote>
+                            <p class="mh-temoignage__signature">
+                                <span class="mh-temoignage__pseudo">{{ temoignage.pseudo }}</span>
+                                <span class="mh-temoignage__date">
+                                    {{ temoignage.date ? temoignage.date|date_fr : '' }}
+                                </span>
+                            </p>
+                            {% if temoignage.oeuvre %}
+                                <p class="mh-temoignage__oeuvre">
+                                    À propos de
+                                    <a href="{{ path('app_oeuvre', {slug: temoignage.oeuvre.slug}) }}">{{ temoignage.oeuvre.titre }}</a>
+                                </p>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="mh-empty">Aucun témoignage publié pour l’instant. Soyez le premier.</p>
+            {% endif %}
+        </section>
+
+        <section class="mh-section" aria-labelledby="depot-titre">
+            <div class="mh-panel mh-panel--accent">
+                <h2 id="depot-titre">Laisser votre témoignage</h2>
+                <p>
+                    Deux champs suffisent&nbsp;: un pseudo et quelques lignes. Vous
+                    pouvez préciser une œuvre si un exposé vous a particulièrement
+                    marqué.
+                </p>
+                <p class="mh-form-help">Les champs marqués d’un astérisque sont obligatoires.</p>
+
+                {{ form_start(form, {attr: {class: 'mh-form', novalidate: 'novalidate'}}) }}
+
+                    {{ form_row(form.pseudo) }}
+                    {{ form_row(form.message) }}
+                    {{ form_row(form.oeuvre) }}
+
+                    {{ form_errors(form) }}
+
+                    <div class="mh-field">
+                        <button class="mh-btn mh-btn--primary" type="submit">Envoyer mon témoignage</button>
+                    </div>
+
+                {{ form_end(form) }}
+
+                <p class="mh-form-help">
+                    Votre message n’est pas publié immédiatement&nbsp;: il est transmis
+                    à la modération du musée, qui le relit avant de l’afficher.
+                </p>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
