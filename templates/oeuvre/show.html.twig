@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ oeuvre.titre }} — Musée de l'Humanité{% endblock %}
+{% block description %}{{ oeuvre.resume }}{% endblock %}
+
+{% block body %}
+{% set couleur = oeuvre.salle and oeuvre.salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? oeuvre.salle.couleur : '#7DA9FF' %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_salles') }}">Les salles</a></li>
+            {% if oeuvre.salle %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('app_salle', {slug: oeuvre.salle.slug}) }}">{{ oeuvre.salle.nom }}</a>
+                </li>
+            {% endif %}
+            <li class="breadcrumb-item active" aria-current="page">{{ oeuvre.titre }}</li>
+        </ol>
+    </nav>
+
+    {# Le controleur Stimulus "lecture" pilote la lecture audio de la fiche. #}
+    <article class="mh-fiche" style="--salle-color: {{ couleur }}" data-controller="lecture">
+
+        {# ---------------------------------------------------------------- #}
+        {# En-tête de la fiche                                               #}
+        {# ---------------------------------------------------------------- #}
+        <header class="mh-fiche__head">
+            <div class="mh-fiche__media">
+                {% if oeuvre.image %}
+                    <img src="{{ asset(oeuvre.image) }}"
+                         alt="{{ oeuvre.texteAlternatif }}"
+                         width="640"
+                         height="400">
+                {% endif %}
+                {% if oeuvre.creditImage %}
+                    <p class="mh-credits">{{ oeuvre.creditImage }}</p>
+                {% endif %}
+            </div>
+
+            <div class="mh-fiche__intro">
+                <p class="mh-fiche__badges">
+                    <span class="mh-badge mh-badge--annee">{{ oeuvre.annee }}</span>
+                    {% if oeuvre.salle %}
+                        <span class="mh-badge mh-badge--salle">{{ oeuvre.salle.nom }}</span>
+                    {% endif %}
+                    {% if oeuvre.type %}<span class="mh-badge">{{ oeuvre.type.label }}</span>{% endif %}
+                    {% if oeuvre.origine %}<span class="mh-badge">{{ oeuvre.origine.label }}</span>{% endif %}
+                    {% if oeuvre.imagine %}<span class="mh-badge mh-badge--imagine">Imaginé</span>{% endif %}
+                    {% if oeuvre.insolite %}<span class="mh-badge mh-badge--insolite">Insolite</span>{% endif %}
+                </p>
+
+                <h1 class="mh-fiche__title">{{ oeuvre.titre }}</h1>
+                <p class="mh-fiche__resume">{{ oeuvre.resume }}</p>
+
+                {% if oeuvre.auteur %}
+                    <p class="mh-fiche__auteur">
+                        <span class="mh-fiche__label">Par</span>
+                        <span>{{ oeuvre.auteur }}</span>
+                    </p>
+                {% endif %}
+
+                {# ---------------- Lecture audio ---------------- #}
+                <div class="mh-fiche__audio">
+                    <button type="button"
+                            class="mh-btn mh-btn--secondary"
+                            data-action="lecture#toggle"
+                            data-lecture-target="bouton"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+                            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span data-lecture-libelle>Écouter la fiche</span>
+                    </button>
+                    <span class="mh-fiche__audio-status"
+                          data-lecture-target="statut"
+                          role="status"
+                          aria-live="polite"></span>
+                </div>
+            </div>
+        </header>
+
+        {# Texte complet lu par la synthèse vocale du navigateur. #}
+        <p class="mh-visually-hidden" data-lecture-target="texte">
+            {{ oeuvre.titre }}. {{ oeuvre.resume }} {{ oeuvre.histoire }}
+        </p>
+
+        {# ---------------------------------------------------------------- #}
+        {# L'histoire                                                        #}
+        {# ---------------------------------------------------------------- #}
+        <section class="mh-fiche__section" aria-labelledby="histoire-titre">
+            <h2 id="histoire-titre">L'histoire</h2>
+            <div class="mh-prose">{{ oeuvre.histoire|nl2br }}</div>
+        </section>
+
+        {# ---------------------------------------------------------------- #}
+        {# La source                                                         #}
+        {# ---------------------------------------------------------------- #}
+        <section class="mh-fiche__section" aria-labelledby="source-titre">
+            <h2 id="source-titre">La source</h2>
+
+            {% if oeuvre.source %}
+                <div class="mh-source">
+                    <p class="mh-source__label">
+                        <span class="mh-badge mh-badge--source">Source</span>
+                        <span class="mh-source__hint">Fait réel, vérifiable</span>
+                    </p>
+                    <p class="mh-source__texte">{{ oeuvre.source }}</p>
+                </div>
+            {% else %}
+                <div class="mh-source mh-source--fiction">
+                    <p class="mh-source__label">
+                        <span class="mh-badge mh-badge--imagine">Imaginé</span>
+                        <span class="mh-source__hint">Fiction pédagogique</span>
+                    </p>
+                    <p class="mh-source__texte">
+                        Cette œuvre est une <strong>fiction</strong>. Elle n'a pas
+                        encore existé : elle figure dans nos souvenirs de 2046, dont
+                        l'exactitude reste à vérifier. Elle ne doit pas être prise
+                        pour un fait, et aucune source ne lui est attachée.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+
+        {# ---------------------------------------------------------------- #}
+        {# Et vous ?                                                         #}
+        {# ---------------------------------------------------------------- #}
+        <section class="mh-fiche__section" aria-labelledby="action-titre">
+            <h2 id="action-titre">Et vous&nbsp;?</h2>
+            <div class="mh-action">
+                <p class="mh-action__texte">{{ oeuvre.actionProposee }}</p>
+                <div class="mh-hero__actions">
+                    <a class="mh-btn mh-btn--primary" href="{{ path('app_livre_dor') }}">Raconter ma réussite</a>
+                    <a class="mh-btn mh-btn--secondary" href="{{ path('app_salles') }}">Explorer une autre salle</a>
+                </div>
+            </div>
+        </section>
+
+        {# ---------------------------------------------------------------- #}
+        {# Les expositions qui présentent cette œuvre                         #}
+        {# ---------------------------------------------------------------- #}
+        {% if expositions|length %}
+            <section class="mh-fiche__section" aria-labelledby="expositions-titre">
+                <h2 id="expositions-titre">Exposée dans</h2>
+                <ul class="mh-chips">
+                    {% for exposition in expositions %}
+                        <li class="mh-chip">{{ exposition.titre }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        {# ---------------------------------------------------------------- #}
+        {# Les œuvres liées                                                  #}
+        {# ---------------------------------------------------------------- #}
+        {% if liees|length %}
+            <section class="mh-fiche__section" aria-labelledby="liees-titre">
+                <h2 id="liees-titre">Œuvres liées</h2>
+                {% if oeuvre.salle %}
+                    <p class="mh-text-muted">Dans la salle {{ oeuvre.salle.nom }}</p>
+                {% endif %}
+                <div class="mh-grid">
+                    {% for liee in liees %}
+                        {% include 'oeuvre/_card.html.twig' with {oeuvre: liee} %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

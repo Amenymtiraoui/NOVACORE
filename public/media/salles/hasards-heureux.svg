@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>Hasards heureux</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#778956"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9F99D" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D9F99D" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="416" cy="481" r="2.24" opacity="0.06"/>
+      <circle cx="591.8" cy="131.6" r="1.13" opacity="0.19"/>
+      <circle cx="172" cy="431.1" r="1.36" opacity="0.32"/>
+      <circle cx="763.5" cy="386" r="1.31" opacity="0.22"/>
+      <circle cx="78.2" cy="202.5" r="0.98" opacity="0.07"/>
+      <circle cx="168.3" cy="232.8" r="1.66" opacity="0.37"/>
+      <circle cx="754" cy="326.7" r="0.88" opacity="0.28"/>
+      <circle cx="317.9" cy="322.2" r="0.77" opacity="0.13"/>
+      <circle cx="42.9" cy="161.3" r="2.03" opacity="0.11"/>
+      <circle cx="465.4" cy="363.4" r="1.8" opacity="0.25"/>
+      <circle cx="322.5" cy="341.4" r="1.79" opacity="0.2"/>
+      <circle cx="265.1" cy="295.4" r="1.73" opacity="0.26"/>
+      <circle cx="113.8" cy="167.8" r="0.68" opacity="0.21"/>
+      <circle cx="331.9" cy="393.9" r="1.15" opacity="0.33"/>
+      <circle cx="390.3" cy="433.4" r="0.72" opacity="0.29"/>
+      <circle cx="700.2" cy="316.3" r="2.06" opacity="0.08"/>
+      <circle cx="787.3" cy="187.2" r="0.94" opacity="0.24"/>
+      <circle cx="383.8" cy="84.3" r="1.01" opacity="0.37"/>
+      <circle cx="111.9" cy="434.9" r="0.68" opacity="0.25"/>
+      <circle cx="435.2" cy="3.8" r="0.81" opacity="0.32"/>
+      <circle cx="351.7" cy="278" r="1.84" opacity="0.26"/>
+      <circle cx="104.5" cy="22.1" r="1.45" opacity="0.37"/>
+      <circle cx="584.4" cy="489.5" r="0.93" opacity="0.3"/>
+      <circle cx="499.5" cy="22.9" r="2.4" opacity="0.24"/>
+      <circle cx="787.5" cy="28.4" r="1.67" opacity="0.11"/>
+      <circle cx="544.5" cy="59" r="2" opacity="0.19"/>
+      <circle cx="347" cy="489.9" r="1.22" opacity="0.4"/>
+      <circle cx="439.8" cy="21.8" r="1.15" opacity="0.27"/>
+      <circle cx="67.4" cy="494.8" r="2.29" opacity="0.36"/>
+      <circle cx="621.4" cy="249.1" r="2.28" opacity="0.17"/>
+      <circle cx="480.8" cy="15.3" r="0.73" opacity="0.22"/>
+      <circle cx="219.8" cy="69.8" r="1.75" opacity="0.33"/>
+      <circle cx="456.4" cy="138.8" r="0.79" opacity="0.3"/>
+      <circle cx="619.9" cy="286.2" r="0.95" opacity="0.09"/>
+      <circle cx="109.5" cy="268.9" r="2.27" opacity="0.13"/>
+      <circle cx="520.3" cy="94.4" r="1.91" opacity="0.4"/>
+      <circle cx="11.5" cy="264.5" r="0.94" opacity="0.19"/>
+      <circle cx="92.3" cy="441.1" r="1.71" opacity="0.14"/>
+      <circle cx="698.8" cy="15.5" r="2.22" opacity="0.16"/>
+      <circle cx="639.5" cy="319.1" r="2.06" opacity="0.17"/>
+      <circle cx="82.2" cy="456.7" r="1.32" opacity="0.27"/>
+      <circle cx="557.6" cy="499.3" r="1.43" opacity="0.2"/>
+      <circle cx="756.5" cy="18.9" r="1.95" opacity="0.22"/>
+      <circle cx="392.8" cy="200.8" r="0.61" opacity="0.37"/>
+      <circle cx="9.7" cy="17.6" r="1.35" opacity="0.35"/>
+      <circle cx="202.2" cy="198.5" r="1.6" opacity="0.12"/>
+    </g>
+    <g fill="none" stroke="#D9F99D" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(-12 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(77.5 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.985)" stroke="#D9F99D" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-70 54 C -30 10 10 30 40 -14 C 56 -38 66 -46 76 -50" stroke-dasharray="8 10" opacity="0.75"/>
+  <ellipse cx="-52" cy="40" rx="16" ry="9" transform="rotate(-18 -52 40)" opacity="0.9"/>
+  <ellipse cx="-14" cy="14" rx="16" ry="9" transform="rotate(-18 -14 14)" opacity="0.9"/>
+  <ellipse cx="24" cy="-12" rx="16" ry="9" transform="rotate(-18 24 -12)" opacity="0.9"/>
+  <path d="M62 -54 l18 -14 -6 22" opacity="0.9"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#D9F99D" opacity="0.45"/>
+  </g>
+</svg>

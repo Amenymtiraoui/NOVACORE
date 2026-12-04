@@ -1,0 +1,103 @@
+{# Tableau de bord de l'administration du Musée de l'Humanité.
+
+   Le gabarit étend la mise en page EasyAdmin (menu latéral, en-tête) et
+   remplace le bloc « main » par un état du musée. #}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}
+    <div class="ea-dashboard-title">
+        <h1 class="ea-dashboard-title__title">Le musée, en un coup d'œil</h1>
+        <p class="ea-dashboard-title__subtitle">
+            Rez-de-chaussée de l'administration — les succès que nos souvenirs
+            ne doivent pas perdre.
+        </p>
+    </div>
+{% endblock %}
+
+{% block main %}
+    <style>
+        .ea-mh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .ea-mh-stat { padding: 1rem 1.1rem; border: 1px solid var(--ea-border-color, #e2e8f0); border-radius: 10px; background: var(--ea-content-bg, #fff); }
+        .ea-mh-stat__value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; margin: 0 0 .15rem; }
+        .ea-mh-stat__label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: 0; }
+        .ea-mh-stat--alert { border-color: #f59e0b; }
+        .ea-mh-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .ea-mh-panel { border: 1px solid var(--ea-border-color, #e2e8f0); border-radius: 10px; overflow: hidden; }
+        .ea-mh-panel__title { font-size: 1rem; font-weight: 600; margin: 0; padding: .8rem 1.1rem; border-bottom: 1px solid var(--ea-border-color, #e2e8f0); }
+        .ea-mh-list { list-style: none; margin: 0; padding: 0; }
+        .ea-mh-list__item { padding: .7rem 1.1rem; border-bottom: 1px solid var(--ea-border-color, #e2e8f0); }
+        .ea-mh-list__item:last-child { border-bottom: 0; }
+        .ea-mh-list__title { font-weight: 600; display: block; text-decoration: none; }
+        .ea-mh-list__meta { font-size: .8rem; opacity: .7; }
+        .ea-mh-empty { padding: 1.5rem 1.1rem; opacity: .7; font-size: .9rem; }
+    </style>
+
+    <div class="ea-mh-stats">
+        <div class="ea-mh-stat">
+            <p class="ea-mh-stat__value">{{ stats.oeuvres }}</p>
+            <p class="ea-mh-stat__label">Œuvres exposées</p>
+        </div>
+        <div class="ea-mh-stat">
+            <p class="ea-mh-stat__value">{{ stats.imaginees }}</p>
+            <p class="ea-mh-stat__label">Souvenirs de 2046</p>
+        </div>
+        <div class="ea-mh-stat">
+            <p class="ea-mh-stat__value">{{ stats.salles }}</p>
+            <p class="ea-mh-stat__label">Salles</p>
+        </div>
+        <div class="ea-mh-stat">
+            <p class="ea-mh-stat__value">{{ stats.expositions }}</p>
+            <p class="ea-mh-stat__label">Expositions</p>
+        </div>
+        <div class="ea-mh-stat">
+            <p class="ea-mh-stat__value">{{ stats.visites }}</p>
+            <p class="ea-mh-stat__label">Visites guidées</p>
+        </div>
+        <div class="ea-mh-stat {{ stats.enAttente > 0 ? 'ea-mh-stat--alert' : '' }}">
+            <p class="ea-mh-stat__value">{{ stats.enAttente }}</p>
+            <p class="ea-mh-stat__label">Témoignages à modérer</p>
+        </div>
+    </div>
+
+    <div class="ea-mh-columns">
+        <section class="ea-mh-panel">
+            <h2 class="ea-mh-panel__title">Dernières œuvres entrées au musée</h2>
+            {% if dernieresOeuvres|length %}
+                <ul class="ea-mh-list">
+                    {% for oeuvre in dernieresOeuvres %}
+                        <li class="ea-mh-list__item">
+                            <a class="ea-mh-list__title" href="{{ ea_url().setController('App\\Controller\\Admin\\OeuvreCrudController::class').setAction('edit').setEntityId(oeuvre.id).generateUrl() }}">
+                                {{ oeuvre.titre }}
+                            </a>
+                            <span class="ea-mh-list__meta">
+                                {{ oeuvre.annee }}
+                                {% if oeuvre.salle %} — {{ oeuvre.salle.nom }}{% endif %}
+                                {% if oeuvre.imagine %} — Imaginé{% endif %}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="ea-mh-empty">Aucune œuvre pour le moment.</p>
+            {% endif %}
+        </section>
+
+        <section class="ea-mh-panel">
+            <h2 class="ea-mh-panel__title">Livre d'or — à modérer</h2>
+            {% if temoignagesEnAttente|length %}
+                <ul class="ea-mh-list">
+                    {% for temoignage in temoignagesEnAttente %}
+                        <li class="ea-mh-list__item">
+                            <a class="ea-mh-list__title" href="{{ ea_url().setController('App\\Controller\\Admin\\TemoignageCrudController::class').setAction('edit').setEntityId(temoignage.id).generateUrl() }}">
+                                {{ temoignage.pseudo }}
+                            </a>
+                            <span class="ea-mh-list__meta">{{ temoignage.message[:90] }}{% if temoignage.message|length > 90 %}…{% endif %}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="ea-mh-empty">Aucun témoignage en attente de modération. Tout est publié.</p>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

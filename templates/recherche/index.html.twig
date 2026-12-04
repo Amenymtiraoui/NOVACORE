@@ -1,0 +1,140 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rechercher une œuvre — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Recherchez parmi les {{ total }} pièces du musée par mot-clé, salle, type,
+    origine ou période.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Recherche</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">La collection</span>
+        <h1>Rechercher une œuvre</h1>
+        <p class="mh-lead">
+            Cinquante-cinq pièces, six salles, quarante ans à explorer. Les filtres
+            se combinent&nbsp;: une date, un mot, un type d’auteur, une salle.
+        </p>
+    </header>
+
+    <section aria-labelledby="filtres-recherche">
+        <h2 id="filtres-recherche" class="visually-hidden">Filtres de recherche</h2>
+
+        <form class="mh-filters" method="get" action="{{ path('app_recherche') }}" role="search">
+            <div class="mh-filters__row">
+                <div class="mh-field mh-field--wide">
+                    <label class="mh-form-label" for="q">Mot-clé</label>
+                    <input class="mh-form-control" type="search" id="q" name="q"
+                           value="{{ filtres.q }}"
+                           placeholder="Titre, résumé, auteur, histoire…">
+                </div>
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-salle">Salle</label>
+                    <select class="mh-form-select" id="recherche-salle" name="salle">
+                        <option value="">Toutes les salles</option>
+                        {% for item in salles %}
+                            <option value="{{ item.slug }}" {{ filtres.salle == item.slug ? 'selected' : '' }}>{{ item.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="mh-filters__row">
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-type">Type</label>
+                    <select class="mh-form-select" id="recherche-type" name="type">
+                        <option value="">Tous les types</option>
+                        {% for libelle, valeur in types %}
+                            <option value="{{ valeur }}" {{ filtres.type == valeur ? 'selected' : '' }}>{{ libelle }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-origine">Origine</label>
+                    <select class="mh-form-select" id="recherche-origine" name="origine">
+                        <option value="">Toutes les origines</option>
+                        {% for libelle, valeur in origines %}
+                            <option value="{{ valeur }}" {{ filtres.origine == valeur ? 'selected' : '' }}>{{ libelle }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-annee-min">De (année)</label>
+                    <input class="mh-form-control" type="number" id="recherche-annee-min" name="anneeMin"
+                           value="{{ filtres.anneeMin }}" min="2006" max="2046" placeholder="2006">
+                </div>
+
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-annee-max">À (année)</label>
+                    <input class="mh-form-control" type="number" id="recherche-annee-max" name="anneeMax"
+                           value="{{ filtres.anneeMax }}" min="2006" max="2046" placeholder="2046">
+                </div>
+            </div>
+
+            <div class="mh-filters__row">
+                <div class="mh-field">
+                    <label class="mh-form-label" for="recherche-insolite">Collection</label>
+                    <select class="mh-form-select" id="recherche-insolite" name="insolite">
+                        <option value="">Toutes les œuvres</option>
+                        <option value="1" {{ filtres.insolite is same as(true) ? 'selected' : '' }}>Pièces insolites seulement</option>
+                        <option value="0" {{ filtres.insolite is same as(false) ? 'selected' : '' }}>Pièces principales seulement</option>
+                    </select>
+                </div>
+
+                <div class="mh-field">
+                    <button class="mh-btn mh-btn--primary" type="submit">Rechercher</button>
+                </div>
+
+                {% if aDesFiltres %}
+                    <div class="mh-field">
+                        <a class="mh-btn mh-btn--ghost" href="{{ path('app_recherche') }}">Effacer les filtres</a>
+                    </div>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+
+    <section class="mh-section" aria-labelledby="resultats-recherche">
+        <h2 id="resultats-recherche">
+            {% if aDesFiltres %}
+                {{ total }} résultat{{ total > 1 ? 's' : '' }}
+            {% else %}
+                Les {{ total }} œuvres du musée
+            {% endif %}
+        </h2>
+
+        {% if resultats|length %}
+            <div class="mh-grid mh-grid--3">
+                {% for oeuvre in resultats %}
+                    {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre} %}
+                {% endfor %}
+            </div>
+
+            {% if nombrePages > 1 %}
+                {% include 'recherche/_pagination.html.twig' with {
+                    page: page,
+                    nombrePages: nombrePages,
+                    filtres: filtres
+                } %}
+            {% endif %}
+        {% else %}
+            <div class="mh-empty">
+                <p><strong>Aucune œuvre ne correspond à cette recherche.</strong></p>
+                <p>Essayez un mot plus court, ou retirez un filtre.</p>
+                <p><a href="{{ path('app_recherche') }}">Revenir à toute la collection</a></p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

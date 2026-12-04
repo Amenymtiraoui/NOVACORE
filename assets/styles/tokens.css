@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Musée de l'Humanité — Design tokens (couche primitive -> semantique)
+   Source : design-system/musee-humanite/MASTER.md
+   Ambiance : musée de nuit — bleu profond + jaune
+   Toutes les combinaisons texte/fond ci-dessous respectent WCAG AA (>= 4.5:1)
+   et la plupart AAA (>= 7:1). Verifie avec le script de contraste.
+   ========================================================================== */
+
+:root {
+  /* ---------- PRIMITIVES : palette "bleu profond + jaune" ---------- */
+  --mh-nuit-950: #05090f;
+  --mh-nuit-900: #0b1220;   /* fond principal */
+  --mh-nuit-850: #101a2c;
+  --mh-nuit-800: #16223a;   /* surfaces / cartes */
+  --mh-nuit-700: #1e2e4d;   /* surface elevee / survol */
+  --mh-nuit-600: #2b3f66;
+  --mh-bleu-500: #3d6bd6;
+  --mh-bleu-300: #7da9ff;   /* liens sur fond sombre (8:1) */
+  --mh-bleu-100: #dbe7ff;
+
+  --mh-jaune-500: #ffc845;  /* accent / CTA */
+  --mh-jaune-400: #ffd979;
+  --mh-jaune-200: #ffedb8;
+
+  --mh-vert-400: #7be3c0;
+  --mh-cyan-400: #86e1fc;
+  --mh-violet-400: #c8b6ff;
+  --mh-rose-400: #ff9ecd;
+  --mh-orange-400: #ffb38a;
+  --mh-citron-400: #d9f99d;
+
+  --mh-rouge-400: #ff8a8a;
+  --mh-rouge-600: #dc2626;
+
+  --mh-blanc: #ffffff;
+  --mh-ardoise-100: #f1f5f9;
+  --mh-ardoise-300: #cbd5e1;
+  --mh-ardoise-400: #a9b6cc;  /* texte secondaire sur nuit-900 (9.1:1) */
+  --mh-ardoise-500: #8494ad;
+
+  --mh-noir: #000000;
+
+  /* ---------- SEMANTIQUES : surface ---------- */
+  --color-background: var(--mh-nuit-900);
+  --color-background-alt: var(--mh-nuit-950);
+  --color-surface: var(--mh-nuit-800);
+  --color-surface-raised: var(--mh-nuit-700);
+  --color-surface-sunken: var(--mh-nuit-850);
+  --color-overlay: rgba(5, 9, 15, 0.82);
+
+  /* ---------- SEMANTIQUES : texte ---------- */
+  --color-foreground: var(--mh-ardoise-100);       /* 16.8:1 sur nuit-900 */
+  --color-foreground-muted: var(--mh-ardoise-400); /* 9.1:1 sur nuit-900 */
+  --color-foreground-subtle: var(--mh-ardoise-500);
+  --color-foreground-inverse: var(--mh-nuit-900);
+
+  /* ---------- SEMANTIQUES : marque ---------- */
+  --color-primary: var(--mh-bleu-500);
+  --color-on-primary: var(--mh-blanc);
+  --color-secondary: var(--mh-nuit-600);
+  --color-on-secondary: var(--mh-blanc);
+  --color-accent: var(--mh-jaune-500);
+  --color-on-accent: var(--mh-nuit-900);            /* 12.0:1 */
+  --color-accent-soft: rgba(255, 200, 69, 0.14);
+  --color-link: var(--mh-bleu-300);                 /* 8.0:1 */
+  --color-link-hover: var(--mh-jaune-400);
+
+  /* ---------- SEMANTIQUES : structure ---------- */
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-ring: var(--mh-jaune-400);
+  --color-muted: var(--mh-nuit-850);
+  --color-muted-foreground: var(--mh-ardoise-400);
+  --color-destructive: var(--mh-rouge-400);
+  --color-on-destructive: var(--mh-nuit-950);
+
+  /* ---------- SEMANTIQUES : salles ---------- */
+  --sante: var(--mh-vert-400);
+  --climat: var(--mh-cyan-400);
+  --espace: var(--mh-violet-400);
+  --numerique: var(--mh-rose-400);
+  --solidarite: var(--mh-orange-400);
+  --hasard: var(--mh-citron-400);
+
+  /* ---------- TYPOGRAPHIE ---------- */
+  --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-body: "Montserrat", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --font-size-xs: 0.8125rem;   /* 13px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px — plancher WCAG */
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: 3rem;
+  --font-size-5xl: 3.75rem;
+
+  --line-height-tight: 1.2;
+  --line-height-base: 1.6;
+  --line-height-loose: 1.8;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-wide: 0.08em;
+
+  /* ---------- ESPACEMENTS (echelle 4/8) ---------- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* ---------- RAYONS ---------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- OMBRES (ombres douces de nuit) ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --shadow-accent: 0 8px 30px rgba(255, 200, 69, 0.18);
+
+  /* ---------- TYPOGRAPHIE FLUIDE ---------- */
+  --font-scale: 1;           /* reglage "taille du texte" par l'utilisateur */
+  --measure: 68ch;           /* largeur de ligne confortable */
+  --header-height: 72px;
+
+  /* ---------- TRANSITIONS ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- BOOTSTRAP 5 (reprise des variables) ---------- */
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-foreground);
+  --bs-border-color: var(--color-border);
+  --bs-link-color: var(--color-link);
+  --bs-link-hover-color: var(--color-link-hover);
+  --bs-primary: var(--color-primary);
+  --bs-link-color-rgb: 125, 169, 255;
+  --bs-body-color-rgb: 241, 245, 249;
+  --bs-body-bg-rgb: 11, 18, 32;
+  --bs-emphasis-color: var(--mh-blanc);
+  --bs-secondary-color: var(--color-foreground-muted);
+  --bs-secondary-bg: var(--color-surface);
+  --bs-tertiary-bg: var(--color-surface-sunken);
+  --bs-tertiary-color: var(--color-foreground-muted);
+  --bs-heading-color: var(--color-foreground);
+  --bs-focus-ring-color: var(--color-ring);
+  --bs-focus-ring-width: 3px;
+  --bs-font-sans-serif: var(--font-body);
+  --bs-body-font-size: calc(var(--font-size-base) * var(--font-scale));
+  --bs-body-line-height: var(--line-height-base);
+}
+
+/* ==========================================================================
+   COUCHE 3 — COMPOSANTS
+   Jetons propres a chaque composant. Ils ne sont utilises que par le CSS du
+   composant concerne : c'est ce qui permet de skinner un composant sans
+   toucher aux primitives ni aux jetons semantiques.
+   Regle du design system : aucun code hex dans un composant, uniquement
+   des jetons.
+   ========================================================================== */
+
+:root {
+  /* ---------- Cartes ---------- */
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-border-hover: var(--color-border-strong);
+  --card-radius: var(--radius-lg);
+  --card-media-ratio: 16 / 10;
+  --card-hover-lift: -3px;
+
+  /* ---------- Badges ---------- */
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-radius: var(--radius-pill);
+  --badge-annee-bg: rgba(255, 255, 255, 0.1);
+
+  --badge-imagine-color: var(--mh-violet-400);
+  --badge-imagine-bg: rgba(200, 182, 255, 0.12);
+  --badge-insolite-color: var(--mh-jaune-400);
+  --badge-insolite-bg: rgba(255, 200, 69, 0.12);
+  --badge-source-color: var(--mh-cyan-400);
+  --badge-source-bg: rgba(134, 225, 252, 0.12);
+  --badge-salle-mix: 14%;
+
+  /* ---------- Accent de salle ---------- */
+  --salle-accent-width: 4px;
+  --salle-accent-fallback: var(--mh-bleu-300);
+
+  /* ---------- En-tete de page ---------- */
+  --page-head-border-width: 1px;
+  --page-head-accent-width: 4px;
+
+  /* ---------- Fiche d'oeuvre ---------- */
+  --fiche-media-bg: var(--color-surface-sunken);
+  --fiche-media-ratio: 8 / 5;
+
+  /* ---------- Source ---------- */
+  --source-bg: var(--color-surface);
+  --source-border: var(--color-border);
+  --source-border-color: var(--mh-cyan-400);
+  --source-border-color-fiction: var(--mh-violet-400);
+  --source-accent-width: 4px;
+
+  /* ---------- Section "Et vous ?" ---------- */
+  --action-bg: linear-gradient(180deg, rgba(255, 200, 69, 0.08), transparent 60%), var(--color-surface);
+  --action-border-color: var(--color-accent);
+
+  /* ---------- Recit ---------- */
+  --recit-index-size: 3rem;
+  --recit-index-bg: var(--color-surface-raised);
+  --recit-index-border: var(--color-accent);
+
+  /* ---------- Chips ---------- */
+  --chip-bg: var(--color-surface-raised);
+  --chip-border: var(--color-border-strong);
+
+  /* ---------- Textes secondaires ---------- */
+  --meta-color: var(--color-foreground-subtle);
+  --credits-color: var(--color-foreground-subtle);
+  --credits-size: var(--font-size-xs);
+
+  /* ---------- Etats vides ---------- */
+  --empty-border: var(--color-border-strong);
+
+  /* ---------- Panneau accent ---------- */
+  --panel-accent-border: rgba(255, 200, 69, 0.45);
+  --panel-accent-bg: linear-gradient(180deg, rgba(255, 200, 69, 0.08), transparent 60%), var(--color-surface);
+
+  /* ---------- Souvenir flou ---------- */
+  --fuzzy-blur: 9px;
+  --fuzzy-opacity: 0.65;
+}
+
+/* ==========================================================================
+   MODE CONTRASTE ELEVE — declenche par l'utilisateur (data-contrast="high")
+   ========================================================================== */
+:root[data-contrast="high"] {
+  --color-background: var(--mh-noir);
+  --color-background-alt: var(--mh-noir);
+  --color-surface: var(--mh-noir);
+  --color-surface-raised: #000000;
+  --color-surface-sunken: #000000;
+  --color-foreground: var(--mh-blanc);
+  --color-foreground-muted: var(--mh-blanc);
+  --color-foreground-subtle: var(--mh-blanc);
+  --color-border: var(--mh-blanc);
+  --color-border-strong: var(--mh-blanc);
+  --color-accent: #ffe066;
+  --color-on-accent: var(--mh-noir);
+  --color-link: #8ec5ff;
+  --color-link-hover: #ffe066;
+  --color-ring: #ffe066;
+  --color-muted: #000000;
+  --color-muted-foreground: var(--mh-blanc);
+  --color-primary: var(--mh-blanc);
+  --color-on-primary: var(--mh-noir);
+  --color-secondary: var(--mh-blanc);
+  --color-on-secondary: var(--mh-noir);
+  --color-destructive: #ff9b9b;
+  --bs-body-bg: #000000;
+  --bs-body-color: #ffffff;
+  --bs-border-color: #ffffff;
+  --bs-link-color: #8ec5ff;
+  --bs-link-hover-color: #ffe066;
+  --bs-body-bg-rgb: 0, 0, 0;
+  --bs-body-color-rgb: 255, 255, 255;
+}
+
+:root[data-contrast="high"] .mh-card,
+:root[data-contrast="high"] .mh-surface,
+:root[data-contrast="high"] .mh-panel {
+  background: #000000 !important;
+  border-width: 2px !important;
+}
+
+/* En contraste eleve, on supprime les halos decoratifs du fond. */
+:root[data-contrast="high"] body {
+  background-image: none !important;
+  background-color: #000000 !important;
+}
+
+:root[data-contrast="high"] .mh-hero__orbital::before,
+:root[data-contrast="high"] .mh-hero__orbital::after {
+  border-color: #ffffff;
+}
+
+:root[data-contrast="high"] .mh-btn {
+  border-width: 2px !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   TAILLE DU TEXTE REGLABLE — declenche par l'utilisateur (data-font-scale)
+   ========================================================================== */
+:root[data-font-scale="s"] { --font-scale: 0.9; }
+:root[data-font-scale="m"] { --font-scale: 1; }
+:root[data-font-scale="l"] { --font-scale: 1.15; }
+:root[data-font-scale="xl"] { --font-scale: 1.3; }
+
+/* ==========================================================================
+   MOUVEMENT REDUIT — preference systeme ou reglage utilisateur
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+  }
+}
+
+:root[data-motion="reduced"] {
+  --duration-fast: 1ms;
+  --duration-base: 1ms;
+  --duration-slow: 1ms;
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}

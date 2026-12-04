@@ -1,0 +1,172 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les souvenirs qui s'effacent — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Dix-huit œuvres de 2046, encore floues. Chaque question juste lève un voile.
+    Le quiz des souvenirs du futur.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Les souvenirs qui s'effacent</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Les souvenirs du futur</span>
+        <h1>Les souvenirs qui s'effacent</h1>
+        <p class="mh-lead">
+            En 2046, on se souviendra de ce qui n'existe pas encore. Les
+            dix-huit œuvres qui suivent sont des fictions : elles sont
+            marquées «&nbsp;Imaginé&nbsp;», et leur texte s'efface tant que vous
+            ne l'avez pas mérité. Chaque question porte sur un fait réel de la
+            collection&nbsp;; une bonne réponse lève un voile.
+        </p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--imagine">{{ total }} souvenirs</span>
+            <span class="mh-badge">{{ questions|length }} questions</span>
+            <span class="mh-badge">de 2027 à 2046</span>
+        </p>
+    </header>
+
+    {# Le contrôleur enveloppe le quiz et la grille des œuvres : le voile est
+       posé sur les cartes, le quiz lève le voile. #}
+    <div data-controller="souvenirs lecture" data-souvenirs-total-value="{{ total }}">
+
+    {# ------------------------------------------------------ #}
+    {# Le quiz                                                #}
+    {# ------------------------------------------------------ #}
+    <section class="mh-section" aria-labelledby="quiz-titre">
+
+        <h2 id="quiz-titre">Restaurer un souvenir</h2>
+
+        <p class="mh-quiz__compteur" data-souvenirs-target="compteur" role="status" aria-live="polite">
+            Aucun souvenir restauré pour l'instant.
+        </p>
+
+        <progress class="mh-quiz__progression"
+                  data-souvenirs-target="progression"
+                  max="{{ total }}"
+                  value="0"
+                  aria-label="Progression des souvenirs restaurés">0 sur {{ total }}</progress>
+
+        {# Le bouton « tout révéler » fonctionne sans JavaScript : la case à
+           cocher est stylée par la feuille de style, au moyen de :has(). #}
+        <div class="mh-quiz__tout">
+            <input type="checkbox" id="mh-tout-reveler" class="mh-quiz__tout-input"
+                   data-souvenirs-target="tout">
+            <label for="mh-tout-reveler" class="mh-quiz__tout-label">
+                Tout révéler d'un coup, sans passer le quiz
+            </label>
+        </div>
+
+        <div class="mh-quiz" data-souvenirs-target="quiz">
+
+            <div class="mh-quiz__entete">
+                <p class="mh-quiz__question-numero" data-souvenirs-target="numero"></p>
+
+                <button type="button"
+                        class="mh-btn mh-btn--secondary mh-btn--sm"
+                        data-lecture-target="bouton"
+                        data-action="lecture#toggle"
+                        aria-pressed="false">
+                    <span data-lecture-libelle>Écouter la question</span>
+                </button>
+                <p class="visually-hidden" data-lecture-target="texte"></p>
+                <p class="visually-hidden" data-lecture-target="statut" role="status" aria-live="polite"></p>
+            </div>
+
+            {% for question in questions %}
+                <section class="mh-quiz__etape"
+                         data-souvenirs-target="question"
+                         data-bonne-reponse="{{ question.bonneReponse }}"
+                         data-souvenir="{{ question.souvenir }}"
+                         data-explication="{{ question.explication }}"
+                         {% if loop.first %}data-active="1"{% else %}hidden{% endif %}>
+
+                    <h3 class="mh-quiz__question" id="question-{{ loop.index }}">
+                        {{ question.question }}
+                    </h3>
+
+                    <p class="mh-quiz__origine">
+                        {% if question.faitReel %}
+                            Cette question s'appuie sur
+                            <a href="{{ path('app_oeuvre', {slug: question.faitReel.slug}) }}">{{ question.oeuvreReelle }}</a>.
+                        {% else %}
+                            Cette question s'appuie sur «&nbsp;{{ question.oeuvreReelle }}&nbsp;».
+                        {% endif %}
+                    </p>
+
+                    <div class="mh-quiz__reponses" role="group" aria-labelledby="question-{{ loop.index }}">
+                        {% for reponse in question.reponses %}
+                            {% set lettre = ['A', 'B', 'C', 'D'][loop.index0] %}
+                            <button type="button"
+                                    class="mh-quiz__reponse"
+                                    data-souvenirs-target="reponse"
+                                    data-index="{{ loop.index0 }}">
+                                <span class="mh-quiz__lettre" aria-hidden="true">{{ lettre }}</span>
+                                <span class="visually-hidden">Réponse {{ lettre }} :</span>
+                                <span class="mh-quiz__texte">{{ reponse }}</span>
+                            </button>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mh-quiz__retour"
+                         data-souvenirs-target="retour"
+                         role="status"
+                         aria-live="polite"></div>
+                </section>
+            {% endfor %}
+
+            <p class="mh-quiz__aide">
+                Au clavier&nbsp;: tabulation pour atteindre les réponses, puis
+                <kbd>Entrée</kbd> pour valider. Dans le quiz, les touches
+                <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd> et <kbd>D</kbd>
+                choisissent une réponse directement.
+            </p>
+        </div>
+    </section>
+
+    {# ------------------------------------------------------ #}
+    {# Les œuvres voilées                                      #}
+    {# ------------------------------------------------------ #}
+    <section class="mh-section" aria-labelledby="oeuvres-titre">
+        <h2 id="oeuvres-titre">Les dix-huit œuvres de 2046</h2>
+
+        <p class="mh-lead mh-text-muted">
+            Chaque carte porte un voile tant que le souvenir n'est pas
+            restauré. Le texte reste lisible&nbsp;: seul le regard est empêché.
+            La page fonctionne aussi sans JavaScript — cochez «&nbsp;Tout
+            révéler&nbsp;» pour lever tous les voiles d'un coup.
+        </p>
+
+        <div class="mh-grid mh-grid--3">
+            {% for oeuvre in oeuvres %}
+                {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre, flou: true} %}
+            {% endfor %}
+        </div>
+    </section>
+
+    </div>
+
+    <section class="mh-section" aria-labelledby="suite-souvenirs">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-souvenirs">Et vous, que construisez-vous&nbsp;?</h2>
+            <p>
+                Les dix-huit œuvres de cette page n'existent pas encore. Les
+                trente-sept autres, de 2006 à 2026, sont des faits&nbsp;: ils
+                ont eu lieu, et chacun porte sa source. Un musée qui montre
+                des fictions doit montrer d'abord ce qui est vrai.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_oeuvre', {slug: 'crispr-cas9-le-molecule-qui-devient-ciseaux'}) }}">Voir une œuvre sourcée</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_exposition', {slug: 'apres-2046-ce-que-nos-souvenirs-nous-disent'}) }}">L'exposition «&nbsp;Après 2046&nbsp;»</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

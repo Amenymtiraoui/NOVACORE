@@ -1,0 +1,7 @@
+framework:
+    # Le musée parle en français (cette valeur prime sur framework.yaml,
+    # car translation.yaml est chargé après framework.yaml).
+    default_locale: fr
+    translator:
+        default_path: '%kernel.project_dir%/translations'
+        providers:

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>Alphago la machine qui joue</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#8c5771"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9ECD" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF9ECD" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="100" cy="285.6" r="1.33" opacity="0.1"/>
+      <circle cx="589.9" cy="231.2" r="1.4" opacity="0.26"/>
+      <circle cx="690.3" cy="458.8" r="1.2" opacity="0.15"/>
+      <circle cx="192.9" cy="383.2" r="1.75" opacity="0.32"/>
+      <circle cx="275.7" cy="34.4" r="1.86" opacity="0.23"/>
+      <circle cx="302" cy="331.7" r="2.05" opacity="0.34"/>
+      <circle cx="244.3" cy="455.6" r="1.43" opacity="0.18"/>
+      <circle cx="706" cy="111.9" r="1.34" opacity="0.11"/>
+      <circle cx="116.5" cy="237.8" r="1.87" opacity="0.08"/>
+      <circle cx="275.2" cy="443.8" r="1.49" opacity="0.16"/>
+      <circle cx="617.8" cy="240.7" r="2" opacity="0.2"/>
+      <circle cx="382.8" cy="347.4" r="2.07" opacity="0.18"/>
+      <circle cx="249.7" cy="126.6" r="1.33" opacity="0.2"/>
+      <circle cx="226.9" cy="445.4" r="2.1" opacity="0.18"/>
+      <circle cx="562.2" cy="7.3" r="1.63" opacity="0.3"/>
+      <circle cx="52.4" cy="453.4" r="1.66" opacity="0.16"/>
+      <circle cx="125.7" cy="278" r="1.25" opacity="0.07"/>
+      <circle cx="272.9" cy="357.8" r="1.39" opacity="0.22"/>
+      <circle cx="402.4" cy="138.8" r="1.75" opacity="0.23"/>
+      <circle cx="492.5" cy="280.8" r="1.86" opacity="0.11"/>
+      <circle cx="318.6" cy="303.6" r="1.65" opacity="0.27"/>
+      <circle cx="27.5" cy="33.4" r="0.8" opacity="0.28"/>
+      <circle cx="336.4" cy="396.6" r="0.89" opacity="0.21"/>
+      <circle cx="728.9" cy="355.5" r="1.01" opacity="0.33"/>
+      <circle cx="25.7" cy="36.4" r="1.33" opacity="0.17"/>
+      <circle cx="103.4" cy="343.4" r="1.81" opacity="0.32"/>
+      <circle cx="336" cy="107.4" r="1.68" opacity="0.35"/>
+      <circle cx="336" cy="65.6" r="1.02" opacity="0.15"/>
+      <circle cx="168" cy="218.9" r="1.25" opacity="0.16"/>
+      <circle cx="411.5" cy="364.8" r="2.2" opacity="0.07"/>
+      <circle cx="46.2" cy="351.2" r="1.58" opacity="0.14"/>
+      <circle cx="136.6" cy="348.9" r="1.75" opacity="0.39"/>
+      <circle cx="89.9" cy="190.1" r="0.72" opacity="0.38"/>
+      <circle cx="61.5" cy="68.2" r="1.14" opacity="0.14"/>
+      <circle cx="285.6" cy="148" r="1.67" opacity="0.26"/>
+      <circle cx="502.1" cy="380.8" r="0.76" opacity="0.12"/>
+      <circle cx="658.9" cy="73.2" r="0.75" opacity="0.2"/>
+      <circle cx="461.4" cy="5.3" r="0.84" opacity="0.14"/>
+      <circle cx="546.1" cy="146" r="1.04" opacity="0.31"/>
+      <circle cx="452.1" cy="261.2" r="2.12" opacity="0.2"/>
+      <circle cx="166.3" cy="463" r="2.05" opacity="0.34"/>
+      <circle cx="417.6" cy="496.3" r="0.88" opacity="0.14"/>
+      <circle cx="493.2" cy="308.7" r="1.95" opacity="0.32"/>
+      <circle cx="754.7" cy="202.4" r="1.76" opacity="0.31"/>
+      <circle cx="626.8" cy="113.8" r="1.18" opacity="0.34"/>
+      <circle cx="34.9" cy="317.6" r="1.57" opacity="0.14"/>
+    </g>
+    <g fill="none" stroke="#FF9ECD" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(12 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(32.3 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.862)" stroke="#FF9ECD" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-64 0 a64 64 0 1 1 64 -64 a48 48 0 1 1 -48 48 a36 36 0 1 1 36 -36 a24 24 0 1 1 -24 24" opacity="0.92"/>
+  <circle cx="0" cy="0" r="6" fill="#FF9ECD" stroke="none"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#FF9ECD" opacity="0.45"/>
+  </g>
+</svg>

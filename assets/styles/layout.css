@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Musée de l'Humanité — Mise en page : en-tête, navigation, pied de page
+   ========================================================================== */
+
+/* ---------- En-tête ---------- */
+.mh-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 18, 32, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+:root[data-contrast="high"] .mh-header {
+  background: #000;
+  backdrop-filter: none;
+}
+
+/* ---------- Navigation ---------- */
+.mh-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--header-height);
+  padding-block: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.mh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--color-foreground);
+}
+
+.mh-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mh-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.mh-brand__name {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mh-brand__baseline {
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Selecteur volontairement plus specifique que ".mh-btn" (importe plus tard)
+   pour que le bouton Menu soit bien masque sur grand ecran. */
+.mh-nav .mh-nav__toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 992px) {
+  .mh-nav .mh-nav__toggle {
+    display: none;
+  }
+}
+
+.mh-nav__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .mh-nav__menu {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+}
+
+/* Sur mobile, le menu déroulant occupe toute la largeur */
+@media (max-width: 991.98px) {
+  .mh-nav__menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-sm);
+  }
+}
+
+/* Bootstrap masque .collapse en permanence : on le remet visible sur grand ecran.
+   Selecteurs plus specifiques que ".collapse:not(.show)" (0,2,0). */
+@media (min-width: 992px) {
+  .mh-header .mh-nav__menu.collapse {
+    display: flex;
+  }
+}
+
+.mh-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 991.98px) {
+  .mh-nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.mh-nav__list a {
+  display: block;
+  padding: var(--space-xs) 0;
+  color: var(--color-foreground-muted);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (min-width: 992px) {
+  .mh-nav__list a { padding: var(--space-xs) 0; }
+}
+
+.mh-nav__list a:hover,
+.mh-nav__list a:focus-visible {
+  color: var(--color-accent);
+}
+
+.mh-nav__list a[aria-current="page"] {
+  color: var(--color-foreground);
+  border-bottom-color: var(--color-accent);
+}
+
+@media (max-width: 991.98px) {
+  .mh-nav__list a[aria-current="page"] {
+    border-bottom-color: transparent;
+    border-left: 3px solid var(--color-accent);
+    padding-left: var(--space-sm);
+  }
+}
+
+.mh-nav__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Le formulaire de déconnexion s'aligne sur les boutons voisins. */
+.mh-nav__logout {
+  display: inline-flex;
+  margin: 0;
+}
+
+@media (max-width: 991.98px) {
+  .mh-nav__tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mh-nav__logout {
+    display: flex;
+  }
+
+  .mh-nav__logout .mh-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Panneau d'accessibilité ---------- */
+.mh-a11y {
+  background: var(--color-background-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mh-a11y__panel {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  padding-block: var(--space-lg);
+}
+
+.mh-a11y__group {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin: 0;
+}
+
+.mh-a11y__group legend {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  padding-inline: var(--space-xs);
+}
+
+.mh-a11y__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* ---------- Pied de page ---------- */
+.mh-footer__grid {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.mh-footer__title {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-sm);
+}
+
+.mh-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.mh-footer__list a {
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+}
+
+.mh-footer__list a:hover { text-decoration: underline; }
+
+.mh-footer__legal {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground-muted);
+}

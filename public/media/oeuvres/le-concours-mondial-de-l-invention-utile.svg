@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>Le concours mondial de l invention utile</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#778956"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D9F99D" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#D9F99D" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="615.4" cy="158" r="0.99" opacity="0.12"/>
+      <circle cx="773.8" cy="448.7" r="1.75" opacity="0.28"/>
+      <circle cx="363.7" cy="231.2" r="1.43" opacity="0.35"/>
+      <circle cx="740.8" cy="411.1" r="0.82" opacity="0.22"/>
+      <circle cx="549.4" cy="137.9" r="1.6" opacity="0.18"/>
+      <circle cx="729.9" cy="138.5" r="2.28" opacity="0.06"/>
+      <circle cx="382.1" cy="26.1" r="0.81" opacity="0.2"/>
+      <circle cx="757.4" cy="444.3" r="0.72" opacity="0.34"/>
+      <circle cx="656.1" cy="155.5" r="0.96" opacity="0.39"/>
+      <circle cx="504" cy="432.5" r="2.2" opacity="0.13"/>
+      <circle cx="784.5" cy="364.4" r="0.69" opacity="0.09"/>
+      <circle cx="99.2" cy="433.2" r="0.8" opacity="0.25"/>
+      <circle cx="134.1" cy="474" r="1" opacity="0.37"/>
+      <circle cx="405.4" cy="375.3" r="0.75" opacity="0.34"/>
+      <circle cx="459.4" cy="130.1" r="0.82" opacity="0.24"/>
+      <circle cx="402.7" cy="97.4" r="1.56" opacity="0.26"/>
+      <circle cx="636.9" cy="82.5" r="2.15" opacity="0.21"/>
+      <circle cx="473" cy="96" r="1.69" opacity="0.17"/>
+      <circle cx="500" cy="401.6" r="1.6" opacity="0.14"/>
+      <circle cx="384.3" cy="210.5" r="1.2" opacity="0.13"/>
+      <circle cx="172.6" cy="133.1" r="2.25" opacity="0.39"/>
+      <circle cx="775.4" cy="246.7" r="1.41" opacity="0.38"/>
+      <circle cx="504.3" cy="389.2" r="1.15" opacity="0.2"/>
+      <circle cx="139.9" cy="37.1" r="1.67" opacity="0.3"/>
+      <circle cx="603.9" cy="378.4" r="0.78" opacity="0.12"/>
+      <circle cx="110.9" cy="439.1" r="2.19" opacity="0.21"/>
+      <circle cx="474.8" cy="372.2" r="1.42" opacity="0.33"/>
+      <circle cx="645.2" cy="270.4" r="2.14" opacity="0.23"/>
+      <circle cx="748.3" cy="109.2" r="1.4" opacity="0.27"/>
+      <circle cx="307.6" cy="182.4" r="2.06" opacity="0.07"/>
+      <circle cx="318.9" cy="137.1" r="1.63" opacity="0.26"/>
+      <circle cx="55.5" cy="470.1" r="1.48" opacity="0.38"/>
+      <circle cx="677.9" cy="91.9" r="1.78" opacity="0.34"/>
+      <circle cx="123.1" cy="320.9" r="0.9" opacity="0.16"/>
+      <circle cx="148.5" cy="414.7" r="0.76" opacity="0.14"/>
+      <circle cx="405.9" cy="499.4" r="0.74" opacity="0.08"/>
+      <circle cx="419.6" cy="5.9" r="1.47" opacity="0.38"/>
+      <circle cx="344.9" cy="471.2" r="1.09" opacity="0.08"/>
+      <circle cx="580.4" cy="317.3" r="1.82" opacity="0.22"/>
+      <circle cx="711.1" cy="462.9" r="2.02" opacity="0.27"/>
+      <circle cx="254.9" cy="381.1" r="0.81" opacity="0.37"/>
+      <circle cx="89.9" cy="460.1" r="1.03" opacity="0.13"/>
+      <circle cx="635.9" cy="276.9" r="1.72" opacity="0.06"/>
+      <circle cx="465.4" cy="143.6" r="1.95" opacity="0.36"/>
+      <circle cx="219.9" cy="35.7" r="1.56" opacity="0.07"/>
+      <circle cx="304.9" cy="261.6" r="1.14" opacity="0.26"/>
+    </g>
+    <g fill="none" stroke="#D9F99D" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(1.8 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(77.9 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.922)" stroke="#D9F99D" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-70 54 C -30 10 10 30 40 -14 C 56 -38 66 -46 76 -50" stroke-dasharray="8 10" opacity="0.75"/>
+  <ellipse cx="-52" cy="40" rx="16" ry="9" transform="rotate(-18 -52 40)" opacity="0.9"/>
+  <ellipse cx="-14" cy="14" rx="16" ry="9" transform="rotate(-18 -14 14)" opacity="0.9"/>
+  <ellipse cx="24" cy="-12" rx="16" ry="9" transform="rotate(-18 24 -12)" opacity="0.9"/>
+  <path d="M62 -54 l18 -14 -6 22" opacity="0.9"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#D9F99D" opacity="0.45"/>
+  </g>
+</svg>
