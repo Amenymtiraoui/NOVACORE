@@ -1,7 +1,10 @@
-/*
- * Point d'entrée JavaScript du Musée de l'Humanité.
- *
- * Aucun Node.js : Symfony AssetMapper compile et versionne ce fichier.
- * Le CSS est chargé séparément via {{ importmap('app-css') }} dans base.html.twig.
- */
 import './stimulus_bootstrap.js';
+/*
+ * Welcome to your app's main JavaScript file!
+ *
+ * This file will be included onto the page via the importmap() Twig function,
+ * which should already be in your base.html.twig.
+ */
+import './styles/app.css';
+
+console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
