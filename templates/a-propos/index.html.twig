@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Ce qu’est le musée des réussites de l’Humanité, d’où viennent ses œuvres,
+    et ce qui reste à vérifier.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">À propos</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Le musée</span>
+        <h1>Un musée des réussites, et de ce qu’il a coûté</h1>
+        <p class="mh-lead">
+            Ce musée présente les réussites de l’Humanité entre 2006 et 2046. Il
+            les présente comme elles sont&nbsp;: certaines sont des faits datés et
+            sourcés, d’autres sont des fictions assumées, marquées «&nbsp;Imaginé&nbsp;».
+            La frontière est visible partout, et elle est le sujet du musée autant
+            que les œuvres.
+        </p>
+    </header>
+
+    <section aria-labelledby="chiffres-titre">
+        <h2 id="chiffres-titre">Le musée en chiffres</h2>
+
+        <div class="mh-grid mh-grid--3">
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ totalOeuvres }}</p>
+                <p class="mh-stat__label">œuvres exposées</p>
+            </div>
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ reels }}</p>
+                <p class="mh-stat__label">faits réels, sourcés</p>
+            </div>
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ imagines }}</p>
+                <p class="mh-stat__label">souvenirs de 2046</p>
+            </div>
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ salles|length }}</p>
+                <p class="mh-stat__label">salles thématiques</p>
+            </div>
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ insolites }}</p>
+                <p class="mh-stat__label">pièces insolites</p>
+            </div>
+            <div class="mh-stat">
+                <p class="mh-stat__value">{{ nombreVisites }}</p>
+                <p class="mh-stat__label">visites guidées</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mh-section" aria-labelledby="lire-titre">
+        <h2 id="lire-titre">Comment lire une œuvre</h2>
+
+        <div class="mh-grid mh-grid--2">
+            <div class="mh-panel">
+                <h3>Les faits réels (2006 — 2026)</h3>
+                <p>
+                    Ce qui s’est réellement produit. Chaque fiche porte sa source :
+                    un article scientifique, un rapport, une loi, une publication
+                    datée. Rien n’est inventé, rien n’est arrondi.
+                </p>
+                <p class="mh-meta">Le musée indique systématiquement la source.</p>
+            </div>
+
+            <div class="mh-panel">
+                <h3>Les souvenirs de 2046 (2027 — 2046)</h3>
+                <p>
+                    Ce que l’Humanité aura réussi d’ici vingt ans, si tout se passe
+                    bien. Ces pièces sont plausibles, cohérentes, et sans aucune
+                    source&nbsp;: c’est leur statut, marqué «&nbsp;Imaginé&nbsp;»,
+                    qui les rend honnêtes.
+                </p>
+                <p class="mh-meta">Le musée assume la fiction et la signale.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="mh-section" aria-labelledby="salles-titre">
+        <h2 id="salles-titre">Les six salles</h2>
+
+        <ul class="mh-chips">
+            {% for salle in salles %}
+                <li>
+                    <a class="mh-chip" href="{{ path('app_salle', {slug: salle.slug}) }}">{{ salle.nom }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="mh-section" aria-labelledby="references-titre">
+        <h2 id="references-titre">Quelques références</h2>
+        <p>
+            Le musée ne revendique aucune source qu’il n’a pas relue. Voici les
+            références les plus solides, citées telles qu’elles figurent sur les
+            fiches&nbsp;:
+        </p>
+
+        <ul class="mh-references">
+            {% for reference in references %}
+                <li class="mh-reference">
+                    <span class="mh-reference__oeuvre">{{ reference.oeuvre }}</span>
+                    <span class="mh-reference__texte">{{ reference.reference }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="mh-section" aria-labelledby="verifier-titre">
+        <h2 id="verifier-titre">Ce qui reste à vérifier</h2>
+
+        <p>
+            Cacher ces fiches serait le plus facile&nbsp;: elles sont en ligne, et
+            personne n’en parlerait. Mais un musée qui prétend montrer des faits
+            doit montrer aussi ses propres doutes. Voici les fiches dont la
+            référence demande encore une relecture attentive.
+        </p>
+
+        <ul class="mh-a-verifier">
+            {% for item in aVerifier %}
+                <li class="mh-a-verifier__item">
+                    <span class="mh-a-verifier__oeuvre">{{ item.oeuvre }}</span>
+                    <span class="mh-a-verifier__point">{{ item.point }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="mh-section" aria-labelledby="technique-titre">
+        <h2 id="technique-titre">Comment le musée est construit</h2>
+
+        <div class="mh-panel">
+            <ul class="mh-list">
+                <li><strong>Symfony 7.4 LTS</strong> — version longue support, PHP 8.2.</li>
+                <li><strong>Doctrine ORM</strong> — sept entités, migrations versionnées, base MySQL en UTF-8.</li>
+                <li><strong>Twig et AssetMapper</strong> — gabarits échappés, aucune étape Node.js, polices auto-hébergées.</li>
+                <li><strong>Stimulus et Bootstrap 5</strong> — servis localement, le musée fonctionne hors ligne.</li>
+                <li><strong>EasyAdmin</strong> — l’administration, réservée au rôle <code>ROLE_ADMIN</code>.</li>
+                <li><strong>Illustrations originales</strong> — chaque image est un dessin vectoriel produit pour ce musée, crédité à la source.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="mh-section" aria-labelledby="contact-titre">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="contact-titre">À vous de parler</h2>
+            <p>
+                Le livre d’or est ouvert&nbsp;: dites ce que la visite vous a laissé,
+                posez une question, ou contestez une fiche. C’est la partie du
+                musée qui n’est pas encore écrite.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_livre_dor') }}">Le livre d’or</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_insolite') }}">La collection insolite</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Visites guidées — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Quatre parcours à travers la collection du musée, du tour rapide des six salles
+    à la visite détaillée des grandes découvertes.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Visites guidées</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Les parcours</span>
+        <h1>Quatre visites guidées</h1>
+        <p class="mh-lead">
+            Un musée se visite de plusieurs façons. Ces quatre parcours vous en
+            donnent quatre&nbsp;: chaque étape reprend un texte de guide et une
+            œuvre de la collection. Suivez-les dans l’ordre, ou arrêtez-vous
+            où il vous plaît.
+        </p>
+    </header>
+
+    <section aria-labelledby="visites-titre">
+        <h2 id="visites-titre" class="visually-hidden">La liste des visites guidées</h2>
+
+        {% if visites|length %}
+            <div class="mh-grid mh-grid--2">
+                {% for visite in visites %}
+                    {% set nombre = visite.etapes|length %}
+                    <article class="mh-card mh-visite-carte">
+                        <div class="mh-card__body">
+                            <p class="mh-oeuvre-carte__badges">
+                                <span class="mh-badge mh-badge--annee">{{ visite.duree }} min</span>
+                                <span class="mh-badge">{{ nombre }} étape{{ nombre > 1 ? 's' : '' }}</span>
+                            </p>
+
+                            <h3 class="mh-card__title">
+                                <a href="{{ path('app_visite', {slug: visite.slug}) }}">{{ visite.titre }}</a>
+                            </h3>
+
+                            <p class="mh-card__text">{{ visite.description }}</p>
+
+                            <div class="mh-card__footer">
+                                <span class="mh-meta">
+                                    {% if nombre %}
+                                        De «&nbsp;{{ visite.etapes.first.oeuvre.titre }}&nbsp;»
+                                        à «&nbsp;{{ visite.etapes.last.oeuvre.titre }}&nbsp;»
+                                    {% else %}
+                                        Parcours en préparation
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">Aucune visite guidée n’est proposée pour l’instant.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="suite-visites">
+        <div class="mh-panel">
+            <h2 id="suite-visites">Et si vous n’aviez pas le temps ?</h2>
+            <p>
+                La frise chronologique condense les cinquante-cinq œuvres du musée
+                sur une seule page. C’est le plus court chemin pour voir l’ensemble
+                des réussites de l’Humanité entre 2006 et 2046.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_frise') }}">Voir la frise</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_insolite') }}">La collection insolite</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

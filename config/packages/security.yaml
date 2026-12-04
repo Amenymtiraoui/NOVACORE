@@ -1,0 +1,89 @@
+security:
+    # ---------------------------------------------------------------------
+    # Hachage des mots de passe
+    # 'auto' = bcrypt (coût 13 par défaut), argon2id si disponible.
+    # Les empreintes ne sont jamais stockées en clair.
+    # ---------------------------------------------------------------------
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    # ---------------------------------------------------------------------
+    # Fournisseur d'utilisateurs : l'entité App\Entity\User (identifiant =
+    # adresse e-mail).
+    # ---------------------------------------------------------------------
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            # Outils de développement et assets : jamais protégés.
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+
+        main:
+            lazy: true
+            provider: app_user_provider
+
+            # Connexion par formulaire.
+            # Le jeton CSRF est vérifié (enable_csrf: true par défaut) :
+            # un POST sans jeton valide est refusé.
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_home
+                failure_path: app_login
+                username_parameter: 'email'
+                password_parameter: 'password'
+
+            # Déconnexion protégée par un jeton CSRF : le lien « Déconnexion »
+            # du bandeau doit être généré avec logout_path().
+            logout:
+                path: app_logout
+                target: app_home
+                enable_csrf: true
+                csrf_token_id: logout
+
+            # Limitation des tentatives : 5 échecs par quart d'heure et par
+            # couple (adresse IP, identifiant). Repose sur symfony/rate-limiter.
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+
+            # Rappel de session : 30 jours sur le navigateur du visiteur.
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                path: /
+                name: MUSEE_REMEMBER_ME
+                always_remember_me: false
+
+    # ---------------------------------------------------------------------
+    # Hiérarchie des rôles
+    # ---------------------------------------------------------------------
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_USER]
+
+    # ---------------------------------------------------------------------
+    # Contrôle d'accès
+    #   /admin  : réservé aux administrateurs (ROLE_ADMIN).
+    #   /connexion, les pages publiques et les assets : accès public.
+    # ---------------------------------------------------------------------
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/connexion, roles: PUBLIC_ACCESS }
+        - { path: ^/deconnexion, roles: PUBLIC_ACCESS }
+
+when@test:
+    security:
+        password_hashers:
+            # Les hachages sont coûteux par nature. En test, on réduit le
+            # coût pour accélérer la suite.
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4 # coût bcrypt le plus bas
+                time_cost: 3 # coût argon2id
+                memory_cost: 10 # coût argon2id

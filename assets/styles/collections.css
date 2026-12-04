@@ -1,0 +1,285 @@
+/* ==========================================================================
+   Musée de l'Humanité — Collections (étape 6)
+   Frise, visites, expositions, livre d'or, recherche, page « À propos ».
+   Toutes les valeurs proviennent des jetons : aucun code couleur en dur.
+   ========================================================================== */
+
+/* ---------- Frise chronologique ---------- */
+.mh-frise__annee {
+  margin-bottom: var(--space-2xl);
+}
+
+.mh-frise__year {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mh-frise__year-num {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.mh-frise__year-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground-muted);
+}
+
+.mh-timeline__titre {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  margin: 0 0 var(--space-xs);
+}
+
+.mh-timeline__titre a { color: var(--color-foreground); }
+
+.mh-timeline__titre a:hover { color: var(--color-accent); }
+
+.mh-timeline__texte {
+  margin: var(--space-sm) 0 0;
+  color: var(--color-foreground-muted);
+  max-width: var(--measure);
+}
+
+/* ---------- Visites guidées ---------- */
+.mh-visite-carte {
+  border-top: var(--salle-accent-width) solid var(--color-accent);
+}
+
+.mh-visite__etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.mh-etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.mh-etape__position {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  border: 2px solid var(--salle-color, var(--color-accent));
+  color: var(--color-foreground);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-etape__corps {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--salle-color, var(--color-accent));
+  border-radius: var(--radius-md);
+}
+
+.mh-etape__titre {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  margin: 0 0 var(--space-xs);
+}
+
+.mh-etape__titre a { color: var(--color-foreground); }
+
+.mh-etape__titre a:hover { color: var(--color-accent); }
+
+.mh-etape__guide {
+  margin: var(--space-md) 0 0;
+  max-width: var(--measure);
+  color: var(--color-foreground);
+}
+
+@media (max-width: 575.98px) {
+  .mh-etape {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+}
+
+/* ---------- Expositions ---------- */
+.mh-expo-carte {
+  border-top: var(--salle-accent-width) solid var(--color-accent);
+}
+
+.mh-expo-carte--ephemere {
+  border-top-color: var(--mh-violet-400);
+}
+
+/* ---------- Livre d'or ---------- */
+.mh-livre-dor {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .mh-livre-dor {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+
+.mh-temoignages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.mh-temoignage {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.mh-temoignage__citation {
+  margin: 0;
+  padding-left: var(--space-lg);
+  border-left: 3px solid var(--color-accent);
+}
+
+.mh-temoignage__citation p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  color: var(--color-foreground);
+}
+
+.mh-temoignage__signature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+}
+
+.mh-temoignage__pseudo {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.mh-temoignage__date {
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground-subtle);
+}
+
+.mh-temoignage__oeuvre {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground-muted);
+}
+
+/* ---------- Pagination ---------- */
+.mh-pagination {
+  margin-top: var(--space-2xl);
+}
+
+.mh-pagination__liste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mh-pagination__page {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-link);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-pagination__page:hover {
+  background: var(--color-surface-raised);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mh-pagination__page--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+/* ---------- Références et points à vérifier ---------- */
+.mh-references,
+.mh-a-verifier {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.mh-reference,
+.mh-a-verifier__item {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.mh-reference__oeuvre,
+.mh-a-verifier__oeuvre {
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+.mh-reference__texte,
+.mh-a-verifier__point {
+  font-size: var(--font-size-sm);
+  color: var(--color-foreground-muted);
+}
+
+.mh-a-verifier__item {
+  border-left: 3px solid var(--mh-orange-400);
+}
+
+/* ---------- Liste simple ---------- */
+.mh-list {
+  margin: 0;
+  padding-left: var(--space-lg);
+  color: var(--color-foreground);
+}
+
+.mh-list li { margin-bottom: var(--space-sm); }
+
+.mh-list strong { color: var(--color-accent); }
+
+/* ---------- Champ de formulaire large ---------- */
+.mh-field--wide { grid-column: 1 / -1; }

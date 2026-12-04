@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>Le sable qui stocke l energie</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#4a7c8b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#86E1FC" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#86E1FC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="123.6" cy="213.9" r="2.14" opacity="0.27"/>
+      <circle cx="691.3" cy="390.3" r="1.72" opacity="0.25"/>
+      <circle cx="249.6" cy="226.7" r="0.62" opacity="0.19"/>
+      <circle cx="120.6" cy="448" r="1.99" opacity="0.35"/>
+      <circle cx="637.3" cy="259.5" r="1.44" opacity="0.16"/>
+      <circle cx="778.2" cy="15.7" r="1.1" opacity="0.15"/>
+      <circle cx="588.8" cy="182.7" r="1.39" opacity="0.16"/>
+      <circle cx="163.1" cy="13.2" r="1.13" opacity="0.35"/>
+      <circle cx="561.6" cy="107.7" r="1.46" opacity="0.38"/>
+      <circle cx="440.4" cy="283.7" r="0.79" opacity="0.26"/>
+      <circle cx="165.5" cy="423.7" r="1.59" opacity="0.06"/>
+      <circle cx="788.7" cy="225" r="1.79" opacity="0.33"/>
+      <circle cx="59.2" cy="22.7" r="0.61" opacity="0.34"/>
+      <circle cx="46.3" cy="107.5" r="2.39" opacity="0.38"/>
+      <circle cx="547.6" cy="211.2" r="1.37" opacity="0.32"/>
+      <circle cx="58.7" cy="80.1" r="1.44" opacity="0.08"/>
+      <circle cx="78.4" cy="310.2" r="1.2" opacity="0.09"/>
+      <circle cx="125.1" cy="364" r="2.31" opacity="0.09"/>
+      <circle cx="39" cy="442.3" r="1.98" opacity="0.18"/>
+      <circle cx="145.4" cy="132.8" r="2.14" opacity="0.11"/>
+      <circle cx="653.5" cy="5.9" r="1.97" opacity="0.06"/>
+      <circle cx="467" cy="81.5" r="2.39" opacity="0.27"/>
+      <circle cx="779.5" cy="337.6" r="1.86" opacity="0.21"/>
+      <circle cx="31.9" cy="182.3" r="1.35" opacity="0.07"/>
+      <circle cx="4.9" cy="62" r="1.5" opacity="0.22"/>
+      <circle cx="23.2" cy="127.5" r="0.62" opacity="0.13"/>
+      <circle cx="644.9" cy="128.4" r="1.9" opacity="0.39"/>
+      <circle cx="212.4" cy="460.7" r="0.71" opacity="0.25"/>
+      <circle cx="38.8" cy="35.7" r="1.57" opacity="0.15"/>
+      <circle cx="5.8" cy="395.3" r="1.74" opacity="0.11"/>
+      <circle cx="346.8" cy="244.2" r="1.59" opacity="0.23"/>
+      <circle cx="191.8" cy="320.1" r="2.15" opacity="0.32"/>
+      <circle cx="647.3" cy="275.6" r="1.54" opacity="0.25"/>
+      <circle cx="587.7" cy="492.6" r="0.8" opacity="0.27"/>
+      <circle cx="133" cy="0.1" r="2.34" opacity="0.24"/>
+      <circle cx="786.3" cy="420.1" r="2.35" opacity="0.16"/>
+      <circle cx="408.5" cy="110.4" r="1.71" opacity="0.12"/>
+      <circle cx="3" cy="428" r="0.97" opacity="0.09"/>
+      <circle cx="486.9" cy="284.6" r="1.95" opacity="0.08"/>
+      <circle cx="22.7" cy="415.7" r="1.45" opacity="0.32"/>
+      <circle cx="486.5" cy="35.4" r="1.33" opacity="0.39"/>
+      <circle cx="46.6" cy="299.5" r="0.67" opacity="0.29"/>
+      <circle cx="428.1" cy="247.1" r="1.5" opacity="0.32"/>
+      <circle cx="238.9" cy="144.2" r="1.06" opacity="0.12"/>
+      <circle cx="531.3" cy="400.4" r="1.94" opacity="0.17"/>
+      <circle cx="374.2" cy="480.9" r="2.38" opacity="0.24"/>
+    </g>
+    <g fill="none" stroke="#86E1FC" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(9.5 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(78.2 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(1.022)" stroke="#86E1FC" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-38 -22 a38 38 0 0 1 76 0 c0 24 -16 30 -22 42 h-32 c-6 -12 -22 -18 -22 -42 Z" opacity="0.9"/>
+  <path d="M-20 30 h40 M-16 40 h32" opacity="0.9"/>
+  <path d="M-58 -30 l-16 -16 M58 -30 l16 -16 M0 -70 v-18" opacity="0.5"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#86E1FC" opacity="0.45"/>
+  </g>
+</svg>

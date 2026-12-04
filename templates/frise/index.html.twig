@@ -1,0 +1,128 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Frise chronologique 2006 — 2046 — Musée de l'Humanité{% endblock %}
+{% block description %}
+    Toutes les œuvres du musée, année par année, de {{ periodeDebut }} à {{ periodeFin }} :
+    {{ total }} entrées, dont {{ reels }} faits réels sourcés et {{ imagines }} souvenirs de 2046.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Frise chronologique</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">La chronologie</span>
+        <h1>De {{ periodeDebut }} à {{ periodeFin }}, année par année</h1>
+        <p class="mh-lead">
+            La frise du musée se lit comme une chronologie unique. Les faits datés
+            jusqu’en 2026 sont des faits réels, chaque source est indiquée sur la
+            fiche. À partir de 2027, ce sont les souvenirs de 2046&nbsp;: ils sont
+            marqués «&nbsp;Imaginé&nbsp;» et n’en ont pas.
+        </p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--source">{{ reels }} faits réels sourcés</span>
+            <span class="mh-badge mh-badge--imagine">{{ imagines }} souvenirs de 2046</span>
+            <span class="mh-badge">{{ annees }} années</span>
+        </p>
+    </header>
+
+    <section aria-labelledby="filtre-titre" class="mh-section">
+        <h2 id="filtre-titre" class="visually-hidden">Filtrer la frise</h2>
+
+        <form class="mh-filters" method="get" action="{{ path('app_frise') }}" role="search">
+            <div class="mh-filters__row">
+                <div class="mh-field">
+                    <label class="mh-form-label" for="frise-salle">Une salle en particulier</label>
+                    <select class="mh-form-select" id="frise-salle" name="salle">
+                        <option value="">Les six salles</option>
+                        {% for item in salles %}
+                            <option value="{{ item.slug }}" {{ salle and item.id == salle.id ? 'selected' : '' }}>{{ item.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mh-field">
+                    <button class="mh-btn mh-btn--primary" type="submit">Filtrer la frise</button>
+                </div>
+            </div>
+
+            {% if salle %}
+                <p class="mh-form-help">
+                    Filtre actif : <strong>{{ salle.nom }}</strong>.
+                    <a href="{{ path('app_frise') }}">Revenir à la frise complète</a>.
+                </p>
+            {% endif %}
+        </form>
+    </section>
+
+    {% if parAnnee|length %}
+        <section aria-labelledby="frise-titre">
+            <h2 id="frise-titre" class="visually-hidden">Les œuvres année par année</h2>
+
+            {% for annee, oeuvres in parAnnee %}
+                <section class="mh-frise__annee" aria-labelledby="annee-{{ annee }}">
+                    <h3 class="mh-frise__year" id="annee-{{ annee }}">
+                        <span class="mh-frise__year-num">{{ annee }}</span>
+                        <span class="mh-frise__year-meta">
+                            {{ oeuvres|length }} œuvre{{ oeuvres|length > 1 ? 's' : '' }}
+                            {% if annee > 2026 %}
+                                <span class="mh-badge mh-badge--imagine">Souvenirs de 2046</span>
+                            {% endif %}
+                        </span>
+                    </h3>
+
+                    <ol class="mh-timeline">
+                        {% for oeuvre in oeuvres %}
+                            {% set couleur = oeuvre.salle and oeuvre.salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? oeuvre.salle.couleur : '#7DA9FF' %}
+                            <li class="mh-timeline__item {{ oeuvre.imagine ? 'mh-timeline__item--futur' : '' }}"
+                                style="--salle-color: {{ couleur }}">
+                                <h4 class="mh-timeline__titre">
+                                    <a href="{{ path('app_oeuvre', {slug: oeuvre.slug}) }}">{{ oeuvre.titre }}</a>
+                                </h4>
+
+                                <p class="mh-oeuvre-carte__badges">
+                                    {% if oeuvre.salle %}
+                                        <a class="mh-badge mh-badge--salle" href="{{ path('app_salle', {slug: oeuvre.salle.slug}) }}">{{ oeuvre.salle.nom }}</a>
+                                    {% endif %}
+                                    {% if oeuvre.imagine %}
+                                        <span class="mh-badge mh-badge--imagine">Imaginé</span>
+                                    {% endif %}
+                                    {% if oeuvre.insolite %}
+                                        <span class="mh-badge mh-badge--insolite">Insolite</span>
+                                    {% endif %}
+                                </p>
+
+                                <p class="mh-timeline__texte">{{ oeuvre.resume }}</p>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </section>
+            {% endfor %}
+        </section>
+    {% else %}
+        <p class="mh-empty">Aucune œuvre ne correspond à ce filtre pour l’instant.</p>
+    {% endif %}
+
+    <section class="mh-section" aria-labelledby="suite-frise">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-frise">Lire la frise autrement</h2>
+            <p>
+                Une frise se parcourt d’un trait. Une visite guidée, elle, s’arrête
+                devant chaque œuvre. Choisissez votre parcours&nbsp;: quatre trajets
+                sont proposés, du plus court au plus long.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_visites') }}">Les visites guidées</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_expositions') }}">Les expositions</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_recherche') }}">Rechercher une œuvre</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

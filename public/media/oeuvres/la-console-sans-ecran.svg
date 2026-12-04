@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>La console sans ecran</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#8c5771"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9ECD" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF9ECD" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="668.2" cy="499.1" r="0.84" opacity="0.33"/>
+      <circle cx="619.5" cy="299.5" r="1.56" opacity="0.22"/>
+      <circle cx="382.5" cy="453.7" r="1.44" opacity="0.26"/>
+      <circle cx="37.5" cy="182.8" r="0.65" opacity="0.28"/>
+      <circle cx="45.6" cy="332.7" r="1.48" opacity="0.33"/>
+      <circle cx="108.1" cy="344.9" r="0.69" opacity="0.17"/>
+      <circle cx="505.9" cy="156.5" r="0.74" opacity="0.2"/>
+      <circle cx="393.4" cy="138.1" r="1.72" opacity="0.31"/>
+      <circle cx="722.7" cy="429.2" r="1.72" opacity="0.27"/>
+      <circle cx="671.5" cy="280.3" r="1.58" opacity="0.26"/>
+      <circle cx="51.3" cy="261.5" r="2.21" opacity="0.33"/>
+      <circle cx="570.5" cy="446.7" r="1.32" opacity="0.2"/>
+      <circle cx="26.6" cy="432" r="0.98" opacity="0.12"/>
+      <circle cx="303.6" cy="299.5" r="2.33" opacity="0.25"/>
+      <circle cx="48.3" cy="384.4" r="0.66" opacity="0.18"/>
+      <circle cx="102.6" cy="454.5" r="2.25" opacity="0.18"/>
+      <circle cx="564.3" cy="163.5" r="2.22" opacity="0.38"/>
+      <circle cx="753.1" cy="385" r="0.69" opacity="0.06"/>
+      <circle cx="156.1" cy="288.2" r="1.96" opacity="0.28"/>
+      <circle cx="428.3" cy="264.2" r="1.88" opacity="0.15"/>
+      <circle cx="122.4" cy="62" r="1.79" opacity="0.32"/>
+      <circle cx="623.6" cy="244.3" r="1.94" opacity="0.11"/>
+      <circle cx="563.8" cy="321.1" r="2.12" opacity="0.09"/>
+      <circle cx="390.8" cy="173" r="1.86" opacity="0.23"/>
+      <circle cx="767.1" cy="119.9" r="0.92" opacity="0.35"/>
+      <circle cx="473" cy="248.3" r="1.54" opacity="0.18"/>
+      <circle cx="689.9" cy="353.8" r="2.36" opacity="0.31"/>
+      <circle cx="538.1" cy="109.8" r="1.55" opacity="0.14"/>
+      <circle cx="344.4" cy="320.4" r="0.99" opacity="0.22"/>
+      <circle cx="714.1" cy="368.4" r="2.04" opacity="0.14"/>
+      <circle cx="282.7" cy="216.8" r="0.79" opacity="0.19"/>
+      <circle cx="222.7" cy="72.9" r="2.32" opacity="0.11"/>
+      <circle cx="780" cy="75.6" r="0.62" opacity="0.39"/>
+      <circle cx="314.4" cy="114.2" r="1.12" opacity="0.16"/>
+      <circle cx="520.2" cy="138" r="2.08" opacity="0.12"/>
+      <circle cx="302" cy="67.3" r="1.05" opacity="0.17"/>
+      <circle cx="379.3" cy="163.9" r="1.71" opacity="0.26"/>
+      <circle cx="296" cy="470.7" r="1.27" opacity="0.38"/>
+      <circle cx="310.2" cy="180.5" r="1.96" opacity="0.27"/>
+      <circle cx="238" cy="42.7" r="1.53" opacity="0.14"/>
+      <circle cx="527.1" cy="167.3" r="1.16" opacity="0.18"/>
+      <circle cx="35.7" cy="336.1" r="1.51" opacity="0.18"/>
+      <circle cx="590" cy="179.7" r="2.24" opacity="0.22"/>
+      <circle cx="797.2" cy="330.1" r="0.83" opacity="0.23"/>
+      <circle cx="388.4" cy="409" r="2.29" opacity="0.38"/>
+      <circle cx="765.1" cy="459.2" r="1.59" opacity="0.17"/>
+    </g>
+    <g fill="none" stroke="#FF9ECD" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(10.2 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(41.7 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.885)" stroke="#FF9ECD" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-64 0 a64 64 0 1 1 64 -64 a48 48 0 1 1 -48 48 a36 36 0 1 1 36 -36 a24 24 0 1 1 -24 24" opacity="0.92"/>
+  <circle cx="0" cy="0" r="6" fill="#FF9ECD" stroke="none"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#FF9ECD" opacity="0.45"/>
+  </g>
+</svg>

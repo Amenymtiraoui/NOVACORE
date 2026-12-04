@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Les six salles — Musée de l'Humanité{% endblock %}
+{% block description %}Les six salles du musée des réussites de l'Humanité : santé, climat et énergie, espace, numérique et IA, solidarité et société, hasards heureux.{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Les salles</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Le parcours</span>
+        <h1>Les six salles du musée</h1>
+        <p class="mh-lead">
+            Le musée est ouvert et accessible à toutes et tous, gratuitement et sans
+            inscription. Chaque salle raconte une famille de réussites humaines et
+            porte sa propre couleur&nbsp;: prenez celle qui vous parle.
+        </p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--annee">{{ totalOeuvres }} œuvres exposées</span>
+            <span class="mh-badge mh-badge--salle">6 salles</span>
+        </p>
+    </header>
+
+    <section aria-labelledby="liste-salles">
+        <h2 class="mh-visually-hidden" id="liste-salles">Liste des salles</h2>
+
+        <div class="mh-grid mh-grid--2">
+            {% for salle in salles %}
+                {% include 'salle/_carte.html.twig' with {salle: salle} %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="mh-section" aria-labelledby="aide-titre">
+        <div class="mh-panel">
+            <h2 id="aide-titre">Comment visiter&nbsp;?</h2>
+            <p>
+                Chaque salle se parcourt librement. Les œuvres y sont classées par
+                année&nbsp;: les faits réels d'abord, jusqu'à 2026, puis les
+                souvenirs de 2046, encore flous.
+            </p>
+            <p>
+                Si vous préférez être guidé, quatre <a href="{{ path('app_visites') }}">visites guidées</a>
+                vous proposent un parcours pas à pas à travers l'ensemble du musée.
+            </p>
+            <div class="mh-hero__actions">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_visites') }}">Commencer une visite guidée</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_frise') }}">Parcourir la frise 2006–2046</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

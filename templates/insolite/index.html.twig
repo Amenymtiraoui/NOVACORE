@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}La collection insolite — Musée de l'Humanité{% endblock %}
+{% block description %}
+    {{ oeuvres|length }} pièces exposées pour une autre raison que l'importance de leur
+    découverte : un jeu, un microcrédit, des ordinateurs dormants, une loi.
+{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Collection insolite</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">La galerie qui déconcerne</span>
+        <h1>La collection insolite</h1>
+        <p class="mh-lead">
+            Un musée sérieux expose des réussites. Celui-ci expose aussi des
+            détours&nbsp;: une enzyme qui éteint un gène, un jeu vidéo qui bat un
+            algorithme, des ordinateurs qui dorment dans des salons, une loi qui
+            donne droit au soleil. Ces pièces comptent dans l’histoire&nbsp;: ce
+            qui les rend insolites, c’est le chemin par lequel elles sont arrivées.
+        </p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--insolite">{{ oeuvres|length }} pièces insolites</span>
+            <span class="mh-badge">de {{ oeuvres|first.annee }} à {{ oeuvres|last.annee }}</span>
+        </p>
+    </header>
+
+    <section aria-labelledby="insolite-titre">
+        <h2 id="insolite-titre" class="visually-hidden">Les pièces insolites</h2>
+
+        {% if oeuvres|length %}
+            <div class="mh-grid mh-grid--3">
+                {% for oeuvre in oeuvres %}
+                    {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">La collection insolite est en cours d’inventaire.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="suite-insolite">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-insolite">Vous préférez le sérieux&nbsp;?</h2>
+            <p>
+                Toute la collection reste accessible&nbsp;: trente-sept faits réels
+                sourcés, dix-huit souvenirs de 2046, et la chronologie complète pour
+                les relier les uns aux autres.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_frise') }}">La frise chronologique</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_recherche') }}">Rechercher</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

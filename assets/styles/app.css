@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Musée de l'Humanité — feuille d'entrée
+   Ordre : Bootstrap 5 (surchargeable via variables CSS) -> jetons -> base -> composants
+   Aucune étape Node.js : tout est compilé par Symfony AssetMapper.
+   ========================================================================== */
+
+@import "../vendor/bootstrap/bootstrap.min.css";
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./collections.css";
+@import "./souvenirs.css";
+@import "./accueil.css";

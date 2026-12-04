@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ exposition.titre }} — Expositions — Musée de l'Humanité{% endblock %}
+{% block description %}{{ exposition.description }}{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_expositions') }}">Expositions</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ exposition.titre }}</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">
+            {{ exposition.type ? exposition.type.label : 'Exposition' }}
+        </span>
+        <h1>{{ exposition.titre }}</h1>
+        <p class="mh-lead">{{ exposition.description }}</p>
+        <p class="mh-page-head__meta">
+            {% if exposition.dateDebut or exposition.dateFin %}
+                <span class="mh-badge mh-badge--annee">
+                    {% if exposition.dateDebut %}Depuis le {{ exposition.dateDebut|date_fr }}{% endif %}
+                    {% if exposition.dateFin %} jusqu’au {{ exposition.dateFin|date_fr }}{% endif %}
+                </span>
+            {% endif %}
+            <span class="mh-badge">{{ exposition.oeuvres|length }} œuvre{{ exposition.oeuvres|length > 1 ? 's' : '' }}</span>
+        </p>
+    </header>
+
+    <section aria-labelledby="oeuvres-exposition">
+        <h2 id="oeuvres-exposition">Les œuvres de cette exposition</h2>
+
+        {% if exposition.oeuvres|length %}
+            <div class="mh-grid mh-grid--3">
+                {% for oeuvre in exposition.oeuvres %}
+                    {% include 'oeuvre/_card.html.twig' with {oeuvre: oeuvre} %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="mh-empty">Cette exposition ne présente pas encore d’œuvre.</p>
+        {% endif %}
+    </section>
+
+    <section class="mh-section" aria-labelledby="suite-exposition">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-exposition">La suite de la visite</h2>
+            <p>
+                Chaque œuvre mène à la salle qui l’abrite, et chaque salle à une
+                autre. Vous pouvez aussi revenir à la chronologie complète.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_expositions') }}">Toutes les expositions</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_frise') }}">La frise chronologique</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
