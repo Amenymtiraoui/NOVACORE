@@ -1,0 +1,17 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}Favorites - Museum{% endblock %}
+{% block body %}
+<style>body{font-family:system-ui,Arial,sans-serif;margin:2rem;background:#f7f7f5;color:#111}main{max-width:980px;margin:0 auto;background:#fff;padding:2rem;border:1px solid #ddd}.warn{background:#fff6e5;border:1px solid #e0c070;padding:1rem}</style>
+<main>
+  <h1>Favorites</h1>
+  <div class="warn">
+    <strong>Integration required.</strong>
+    <p>{{ integration_message }}</p>
+    <p>The teammate's shared museum backend must expose the favorites contract so browser and curl use the same persistent state. This CLI intentionally does not create a separate favorites database.</p>
+  </div>
+  {% if requested_id is defined and requested_id %}
+    <p>Requested achievement_id: {{ requested_id }}</p>
+  {% endif %}
+  <p><a href="{{ path('cli_exhibitions') }}">Browse exhibitions</a></p>
+</main>
+{% endblock %}

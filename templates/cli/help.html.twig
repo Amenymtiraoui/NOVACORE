@@ -1,0 +1,27 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}Help - Museum CLI{% endblock %}
+{% block body %}
+<style>body{font-family:system-ui,Arial,sans-serif;margin:2rem;background:#f7f7f5;color:#111}main{max-width:980px;margin:0 auto;background:#fff;padding:2rem;border:1px solid #ddd}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.5rem;text-align:left;vertical-align:top}pre{background:#f1f1f1;padding:1rem;overflow:auto}code{background:#f1f1f1;padding:.1rem .3rem}</style>
+<main>
+  <h1>Help</h1>
+  <p>Use the same URL in a browser or with curl. Add <code>?format=txt</code> or <code>?format=html</code> to force a format.</p>
+  <table>
+    <tr><th>Method</th><th>Route</th><th>Description</th></tr>
+    <tr><td>GET</td><td><code>/</code></td><td>Welcome screen</td></tr>
+    <tr><td>GET</td><td><code>/help</code></td><td>This help screen</td></tr>
+    <tr><td>GET</td><td><code>/exhibitions</code></td><td>List exhibitions; filters: <code>category</code>, <code>year</code></td></tr>
+    <tr><td>GET</td><td><code>/exhibitions/{id}</code></td><td>Exhibition details</td></tr>
+    <tr><td>GET</td><td><code>/search?q=...</code></td><td>Search exhibitions and achievements</td></tr>
+    <tr><td>POST</td><td><code>/favorites</code></td><td>Save favorite (requires shared backend API contract)</td></tr>
+    <tr><td>GET</td><td><code>/favorites</code></td><td>List favorites (requires shared backend API contract)</td></tr>
+  </table>
+  <h2>Examples</h2>
+  <pre>curl {{ base_url }}/
+curl {{ base_url }}/exhibitions
+curl "{{ base_url }}/exhibitions?category=Science"
+curl {{ base_url }}/exhibitions/1
+curl "{{ base_url }}/search?q=space"
+curl -X POST {{ base_url }}/favorites -H "Content-Type: application/json" -d "{\"achievement_id\":1}"</pre>
+  <p><a href="{{ path('cli_home') }}">Back to home</a></p>
+</main>
+{% endblock %}
