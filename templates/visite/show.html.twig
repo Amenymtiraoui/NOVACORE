@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ visite.titre }} — Visites guidées — Musée de l'Humanité{% endblock %}
+{% block description %}{{ visite.description }}{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+
+    <nav aria-label="Fil d'Ariane" class="mh-breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_visites') }}">Visites guidées</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ visite.titre }}</li>
+        </ol>
+    </nav>
+
+    <header class="mh-page-head">
+        <span class="mh-eyebrow">Visite guidée</span>
+        <h1>{{ visite.titre }}</h1>
+        <p class="mh-lead">{{ visite.description }}</p>
+        <p class="mh-page-head__meta">
+            <span class="mh-badge mh-badge--annee">{{ visite.duree }} min</span>
+            <span class="mh-badge">{{ visite.etapes|length }} étape{{ visite.etapes|length > 1 ? 's' : '' }}</span>
+        </p>
+    </header>
+
+    {% if visite.etapes|length %}
+        <section aria-labelledby="etapes-titre">
+            <h2 id="etapes-titre">Le parcours, étape par étape</h2>
+
+            <ol class="mh-visite__etapes">
+                {% for etape in visite.etapes %}
+                    {% set oeuvre = etape.oeuvre %}
+                    {% set couleur = oeuvre.salle and oeuvre.salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? oeuvre.salle.couleur : '#7DA9FF' %}
+                    <li class="mh-etape" style="--salle-color: {{ couleur }}">
+                        <p class="mh-etape__position" aria-hidden="true">{{ etape.position }}</p>
+
+                        <div class="mh-etape__corps">
+                            <h3 class="mh-etape__titre">
+                                <a href="{{ path('app_oeuvre', {slug: oeuvre.slug}) }}">{{ oeuvre.titre }}</a>
+                            </h3>
+
+                            <p class="mh-oeuvre-carte__badges">
+                                <span class="mh-badge mh-badge--annee">{{ oeuvre.annee }}</span>
+                                {% if oeuvre.salle %}
+                                    <a class="mh-badge mh-badge--salle" href="{{ path('app_salle', {slug: oeuvre.salle.slug}) }}">{{ oeuvre.salle.nom }}</a>
+                                {% endif %}
+                                {% if oeuvre.imagine %}
+                                    <span class="mh-badge mh-badge--imagine">Imaginé</span>
+                                {% endif %}
+                            </p>
+
+                            <p class="mh-etape__guide">{{ etape.texteGuide }}</p>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ol>
+        </section>
+    {% else %}
+        <p class="mh-empty">Cette visite n’a pas encore d’étapes.</p>
+    {% endif %}
+
+    <section class="mh-section" aria-labelledby="suite-visite">
+        <div class="mh-panel mh-panel--accent">
+            <h2 id="suite-visite">Poursuivre la visite</h2>
+            <p>
+                D’autres parcours vous attendent, ainsi que la frise complète et la
+                collection insolite. Et si une œuvre vous a marqué&nbsp;?&nbsp;Le
+                livre d’or est ouvert.
+            </p>
+            <div class="mh-section__foot">
+                <a class="mh-btn mh-btn--primary" href="{{ path('app_visites') }}">Voir les autres visites</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_frise') }}">La frise chronologique</a>
+                <a class="mh-btn mh-btn--secondary" href="{{ path('app_livre_dor') }}">Laisser un témoignage</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

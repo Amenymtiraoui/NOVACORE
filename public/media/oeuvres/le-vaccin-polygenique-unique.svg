@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>Le vaccin polygenique unique</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#447d6a"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7BE3C0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7BE3C0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="221.2" cy="414.2" r="2.34" opacity="0.4"/>
+      <circle cx="507.2" cy="340.5" r="1.39" opacity="0.13"/>
+      <circle cx="721.3" cy="431.1" r="1.2" opacity="0.24"/>
+      <circle cx="339.6" cy="465.6" r="0.89" opacity="0.12"/>
+      <circle cx="471.9" cy="442.8" r="2.23" opacity="0.21"/>
+      <circle cx="348.3" cy="361.4" r="1.06" opacity="0.14"/>
+      <circle cx="309.4" cy="132.3" r="1.72" opacity="0.2"/>
+      <circle cx="577.8" cy="482.7" r="0.99" opacity="0.15"/>
+      <circle cx="682.8" cy="460.3" r="0.67" opacity="0.1"/>
+      <circle cx="15.3" cy="397.3" r="0.94" opacity="0.23"/>
+      <circle cx="388.1" cy="444.6" r="0.99" opacity="0.36"/>
+      <circle cx="674.6" cy="33.6" r="0.64" opacity="0.24"/>
+      <circle cx="403.1" cy="376.9" r="2.36" opacity="0.14"/>
+      <circle cx="780.8" cy="366.3" r="1.93" opacity="0.23"/>
+      <circle cx="21.6" cy="477.1" r="1.59" opacity="0.18"/>
+      <circle cx="254.7" cy="39.5" r="1.21" opacity="0.31"/>
+      <circle cx="487.3" cy="484.9" r="1.61" opacity="0.13"/>
+      <circle cx="97" cy="427.4" r="0.61" opacity="0.25"/>
+      <circle cx="128.9" cy="189.5" r="1.44" opacity="0.37"/>
+      <circle cx="472.7" cy="131.9" r="1.82" opacity="0.32"/>
+      <circle cx="194" cy="395.9" r="1.06" opacity="0.24"/>
+      <circle cx="695.7" cy="418.6" r="0.64" opacity="0.17"/>
+      <circle cx="583.8" cy="329.6" r="1.73" opacity="0.11"/>
+      <circle cx="312.9" cy="89.5" r="1.89" opacity="0.22"/>
+      <circle cx="686.9" cy="478.2" r="1.5" opacity="0.26"/>
+      <circle cx="488.7" cy="293.9" r="0.92" opacity="0.07"/>
+      <circle cx="514.6" cy="370.8" r="2.18" opacity="0.07"/>
+      <circle cx="89.2" cy="276.1" r="1.74" opacity="0.24"/>
+      <circle cx="534.3" cy="294.6" r="0.82" opacity="0.27"/>
+      <circle cx="67.1" cy="61.1" r="1.61" opacity="0.09"/>
+      <circle cx="204.4" cy="449.5" r="1.67" opacity="0.32"/>
+      <circle cx="145.3" cy="77.9" r="1.54" opacity="0.17"/>
+      <circle cx="8.9" cy="39.6" r="1.81" opacity="0.23"/>
+      <circle cx="602" cy="219.4" r="1.23" opacity="0.08"/>
+      <circle cx="591.1" cy="302.8" r="0.79" opacity="0.28"/>
+      <circle cx="354.5" cy="341" r="1.92" opacity="0.35"/>
+      <circle cx="588.5" cy="477.2" r="2.07" opacity="0.3"/>
+      <circle cx="144" cy="196.2" r="0.91" opacity="0.26"/>
+      <circle cx="367" cy="205.8" r="0.64" opacity="0.06"/>
+      <circle cx="419.7" cy="309.2" r="1.1" opacity="0.27"/>
+      <circle cx="455.3" cy="378.1" r="1.91" opacity="0.12"/>
+      <circle cx="323.4" cy="285.7" r="1.49" opacity="0.12"/>
+      <circle cx="279.3" cy="409.3" r="1.75" opacity="0.08"/>
+      <circle cx="173.7" cy="61" r="0.91" opacity="0.19"/>
+      <circle cx="396.4" cy="457.3" r="1.36" opacity="0.09"/>
+      <circle cx="250.3" cy="85.4" r="0.6" opacity="0.11"/>
+    </g>
+    <g fill="none" stroke="#7BE3C0" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(-7.7 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(29.2 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.954)" stroke="#7BE3C0" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-64 0 a64 64 0 1 1 64 -64 a48 48 0 1 1 -48 48 a36 36 0 1 1 36 -36 a24 24 0 1 1 -24 24" opacity="0.92"/>
+  <circle cx="0" cy="0" r="6" fill="#7BE3C0" stroke="none"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#7BE3C0" opacity="0.45"/>
+  </g>
+</svg>

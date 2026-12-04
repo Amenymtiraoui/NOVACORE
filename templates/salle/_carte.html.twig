@@ -1,0 +1,23 @@
+{% set couleur = salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? salle.couleur : '#FFC845' %}
+
+<a class="mh-salle-card" href="{{ path('app_salle', {slug: salle.slug}) }}"
+   style="--salle-color: {{ couleur }}">
+
+    {# Image de fond — l'illustration SVG générée de la salle #}
+    <div class="mh-salle-card__bg">
+        {% if salle.image %}
+            <img src="{{ asset(salle.image) }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+        <div class="mh-salle-card__overlay"></div>
+    </div>
+
+    {# Contenu #}
+    <div class="mh-salle-card__body">
+        <span class="mh-salle-card__count">{{ salle.oeuvres|length }} œuvre{{ salle.oeuvres|length > 1 ? 's' : '' }}</span>
+        <h3 class="mh-salle-card__nom">{{ salle.nom }}</h3>
+        <span class="mh-salle-card__cta">Explorer →</span>
+    </div>
+
+    {# Liseré coloré en bas #}
+    <span class="mh-salle-card__bar" aria-hidden="true"></span>
+</a>

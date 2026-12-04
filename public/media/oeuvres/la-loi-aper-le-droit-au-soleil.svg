@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>La loi aper le droit au soleil</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#4a7c8b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#86E1FC" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#86E1FC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="760.2" cy="232.4" r="0.9" opacity="0.39"/>
+      <circle cx="625.4" cy="177.6" r="1.63" opacity="0.34"/>
+      <circle cx="268.3" cy="443.2" r="1.12" opacity="0.3"/>
+      <circle cx="733.9" cy="87.8" r="1.57" opacity="0.36"/>
+      <circle cx="526.3" cy="288.1" r="2.3" opacity="0.07"/>
+      <circle cx="383.9" cy="409.8" r="1.4" opacity="0.29"/>
+      <circle cx="477.5" cy="426.6" r="1.95" opacity="0.21"/>
+      <circle cx="407.4" cy="481.1" r="0.83" opacity="0.22"/>
+      <circle cx="773.1" cy="137.4" r="1.79" opacity="0.36"/>
+      <circle cx="692.5" cy="120.6" r="1.96" opacity="0.15"/>
+      <circle cx="443.7" cy="90.2" r="0.82" opacity="0.34"/>
+      <circle cx="405.4" cy="244.5" r="2.22" opacity="0.3"/>
+      <circle cx="671.4" cy="304.1" r="0.89" opacity="0.29"/>
+      <circle cx="512.3" cy="168.3" r="1.63" opacity="0.34"/>
+      <circle cx="461.8" cy="294.9" r="1.15" opacity="0.21"/>
+      <circle cx="601" cy="97.4" r="0.74" opacity="0.07"/>
+      <circle cx="215.6" cy="408.4" r="1.29" opacity="0.39"/>
+      <circle cx="402.9" cy="304.8" r="1.97" opacity="0.15"/>
+      <circle cx="400.6" cy="342.3" r="0.99" opacity="0.17"/>
+      <circle cx="415.2" cy="496.2" r="1.73" opacity="0.35"/>
+      <circle cx="123.5" cy="354.8" r="0.95" opacity="0.36"/>
+      <circle cx="22.3" cy="362.9" r="2.12" opacity="0.22"/>
+      <circle cx="401.9" cy="161.6" r="1.8" opacity="0.19"/>
+      <circle cx="317.9" cy="322.1" r="0.81" opacity="0.29"/>
+      <circle cx="136.2" cy="19.4" r="1.13" opacity="0.29"/>
+      <circle cx="426.9" cy="444.2" r="2.24" opacity="0.3"/>
+      <circle cx="781.2" cy="497.7" r="0.99" opacity="0.3"/>
+      <circle cx="127.1" cy="68.7" r="1.69" opacity="0.28"/>
+      <circle cx="518.3" cy="437.6" r="0.78" opacity="0.39"/>
+      <circle cx="771.5" cy="106.2" r="1.42" opacity="0.09"/>
+      <circle cx="327.3" cy="98.3" r="0.74" opacity="0.1"/>
+      <circle cx="509.5" cy="29.4" r="1.49" opacity="0.37"/>
+      <circle cx="358" cy="491.3" r="1.64" opacity="0.14"/>
+      <circle cx="609.4" cy="50.1" r="1.08" opacity="0.33"/>
+      <circle cx="202.4" cy="401.6" r="2.35" opacity="0.17"/>
+      <circle cx="480" cy="484.9" r="1.38" opacity="0.34"/>
+      <circle cx="666.6" cy="96.8" r="0.9" opacity="0.1"/>
+      <circle cx="592.5" cy="307.8" r="1.14" opacity="0.25"/>
+      <circle cx="642.4" cy="223.6" r="0.61" opacity="0.21"/>
+      <circle cx="502.2" cy="390.6" r="0.9" opacity="0.25"/>
+      <circle cx="279.2" cy="391.9" r="1.71" opacity="0.33"/>
+      <circle cx="770.7" cy="430.3" r="1.64" opacity="0.08"/>
+      <circle cx="56.3" cy="445.9" r="1.6" opacity="0.18"/>
+      <circle cx="787.8" cy="64.5" r="1.38" opacity="0.17"/>
+      <circle cx="554.1" cy="423.6" r="2.21" opacity="0.18"/>
+      <circle cx="492.9" cy="174.1" r="0.63" opacity="0.11"/>
+    </g>
+    <g fill="none" stroke="#86E1FC" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(5.7 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(44.3 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(0.901)" stroke="#86E1FC" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-70 54 C -30 10 10 30 40 -14 C 56 -38 66 -46 76 -50" stroke-dasharray="8 10" opacity="0.75"/>
+  <ellipse cx="-52" cy="40" rx="16" ry="9" transform="rotate(-18 -52 40)" opacity="0.9"/>
+  <ellipse cx="-14" cy="14" rx="16" ry="9" transform="rotate(-18 -14 14)" opacity="0.9"/>
+  <ellipse cx="24" cy="-12" rx="16" ry="9" transform="rotate(-18 24 -12)" opacity="0.9"/>
+  <path d="M62 -54 l18 -14 -6 22" opacity="0.9"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#86E1FC" opacity="0.45"/>
+  </g>
+</svg>

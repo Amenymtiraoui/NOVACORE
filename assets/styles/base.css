@@ -1,0 +1,197 @@
+/* ==========================================================================
+   Musée de l'Humanité — Base : reset light, typographie, accessibilité
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* ancre le focus sous l'entete collante (WCAG 2.2 - focus not obscured) */
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: calc(var(--font-size-base) * var(--font-scale));
+  line-height: var(--line-height-base);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(1200px 600px at 15% -10%, rgba(61, 107, 214, 0.20), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 200, 69, 0.10), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Titres ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-foreground);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  margin: 0 0 var(--space-md);
+}
+
+h1 { font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.4rem); }
+h2 { font-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.5rem); }
+h3 { font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+
+p { margin: 0 0 var(--space-md); }
+p:last-child { margin-bottom: 0; }
+
+/* ---------- Liens ---------- */
+a {
+  color: var(--color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-link-hover);
+}
+
+/* ---------- Focus visible : jamais invisible (regle critique du design system) ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- Lien d'evitement (skip link) ---------- */
+.mh-skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: -100px;
+  z-index: 2000;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: top var(--duration-base) var(--ease-out);
+}
+
+.mh-skip-link:focus {
+  top: var(--space-md);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Accessibilite : uniquement pour lecteurs d'ecran ---------- */
+.mh-visually-hidden,
+.visually-hidden:not(:focus):not(:active) {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Accessibilite : contraste eleve ---------- */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: rgba(255, 255, 255, 0.5);
+    --color-border-strong: rgba(255, 255, 255, 0.8);
+    --color-foreground-muted: #d6dde8;
+  }
+}
+
+/* ---------- Lien d'evitement skip (fin) ---------- */
+
+/* ---------- Conteneur ---------- */
+.mh-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/* Conteneur etroit : pages de formulaire (connexion). */
+.mh-container--narrow {
+  max-width: 560px;
+}
+
+@media (max-width: 575.98px) {
+  .mh-container {
+    padding-inline: var(--space-md);
+  }
+}
+
+.mh-main {
+  padding-block: var(--space-2xl) var(--space-3xl);
+  min-height: 60vh;
+}
+
+/* ---------- Sections ---------- */
+.mh-section {
+  padding-block: var(--space-2xl);
+}
+
+.mh-section--tight {
+  padding-block: var(--space-xl);
+}
+
+.mh-section__head {
+  margin-bottom: var(--space-xl);
+}
+
+.mh-eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.mh-lead {
+  font-size: var(--font-size-lg);
+  color: var(--color-foreground-muted);
+  max-width: var(--measure);
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.mh-breadcrumb {
+  --bs-breadcrumb-divider-color: var(--color-foreground-muted);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.mh-breadcrumb a { color: var(--color-link); }
+.mh-breadcrumb .active { color: var(--color-foreground-muted); }
+
+/* ---------- Utilitaires ---------- */
+.mh-text-muted { color: var(--color-foreground-muted) !important; }
+.mh-text-accent { color: var(--color-accent) !important; }
+.mh-max-measure { max-width: var(--measure); }
+.mh-stack > * + * { margin-top: var(--space-md); }
+.mh-muted-block { opacity: 0.72; }
+
+/* ---------- Selection de texte ---------- */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}

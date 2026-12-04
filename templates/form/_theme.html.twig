@@ -1,0 +1,63 @@
+{# ==========================================================================
+   Thème de formulaire du Musée de l'Humanité.
+
+   Le thème par défaut de Symfony ignore les attributs transmis à form_errors()
+   et form_help(), et n'ajoute aucune classe. Ce thème aligns les libellés,
+   les textes d'aide et les messages d'erreur sur le design system, et relie
+   chaque champ à son aide et à ses erreurs (aria-describedby).
+   ========================================================================== #}
+
+{%- block form_row -%}
+    {%- set describedby = [] -%}
+    {%- if help -%}
+        {%- set describedby = describedby|merge([id ~ '_help']) -%}
+    {%- endif -%}
+    {%- if errors|length > 0 -%}
+        {%- set describedby = describedby|merge(errors|map((_, index) => id ~ '_error' ~ (index + 1))) -%}
+    {%- endif -%}
+
+    {%- set widget_attr = {} -%}
+    {%- if describedby|length > 0 -%}
+        {%- set widget_attr = widget_attr|merge({'aria-describedby': describedby|join(' ')}) -%}
+    {%- endif -%}
+    {%- if errors|length > 0 -%}
+        {%- set widget_attr = widget_attr|merge({'aria-invalid': 'true'}) -%}
+    {%- endif -%}
+
+    {# Les attributs du type de champ (classe, longueur maximale…) sont conservés. #}
+    {%- set widget_attr = widget_attr|merge(form.vars.attr|default({})) -%}
+
+    <div class="mh-field">
+        {{- form_label(form) -}}
+        {{- form_widget(form, {attr: widget_attr}) -}}
+        {{- form_help(form) -}}
+        {{- form_errors(form) -}}
+    </div>
+{%- endblock form_row -%}
+
+{%- block form_label -%}
+    {%- if label is not same as(false) -%}
+        {%- set classes = 'mh-form-label' -%}
+        {%- if required -%}
+            {%- set classes = classes ~ ' required' -%}
+        {%- endif -%}
+        {%- set label_attr = label_attr|merge({class: classes}) -%}
+        <label{% with {attr: label_attr|merge({for: id})} %}{{ block('attributes') }}{% endwith %}>{{ label|trans({}, translation_domain) }}</label>
+    {%- endif -%}
+{%- endblock form_label -%}
+
+{%- block form_help -%}
+    {%- if help -%}
+        <div id="{{ id }}_help" class="mh-form-help">{{ help|trans({}, translation_domain) }}</div>
+    {%- endif -%}
+{%- endblock form_help -%}
+
+{%- block form_errors -%}
+    {%- if errors|length > 0 -%}
+        <ul class="mh-form-error" role="alert">
+            {%- for error in errors -%}
+                <li id="{{ id ~ '_error' ~ loop.index }}">{{ error.message }}</li>
+            {%- endfor -%}
+        </ul>
+    {%- endif -%}
+{%- endblock form_errors -%}

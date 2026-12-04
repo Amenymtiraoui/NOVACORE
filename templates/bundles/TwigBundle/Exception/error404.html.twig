@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable — Musée de l'Humanité{% endblock %}
+{% block description %}Cette page n'existe pas ou a été déplacée. Revenez à l'accueil du musée des réussites de l'Humanité.{% endblock %}
+
+{% block body %}
+<div class="mh-container">
+    <section class="mh-page-head mh-404">
+        <span class="mh-eyebrow">Erreur 404</span>
+        <h1>Ce souvenir s'est effacé</h1>
+        <p class="mh-lead">
+            La page que vous cherchez n'existe pas, ou plus. Elle a peut-être été
+            déplacée&nbsp;— c'est tout ce que nos souvenirs du futur nous apprend.
+        </p>
+        <div class="mh-hero__actions">
+            <a class="mh-btn mh-btn--primary" href="{{ path('app_home') }}">Retour à l'accueil</a>
+            <a class="mh-btn mh-btn--secondary" href="{{ path('app_salles') }}">Parcourir les salles</a>
+            <a class="mh-btn mh-btn--ghost" href="{{ path('app_recherche') }}">Rechercher une œuvre</a>
+        </div>
+    </section>
+</div>
+{% endblock %}

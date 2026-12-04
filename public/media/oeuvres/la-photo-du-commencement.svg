@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img">
+  <title>La photo du commencement</title>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#6e648c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8B6FF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#C8B6FF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cadre"><rect width="800" height="500"/></clipPath>
+  </defs>
+  <g clip-path="url(#cadre)">
+    <rect width="800" height="500" fill="url(#fond)"/>
+    <circle cx="400" cy="250" r="210" fill="url(#halo)"/>
+    <g fill="#ffffff">
+      <circle cx="618.9" cy="222.7" r="1.25" opacity="0.34"/>
+      <circle cx="383.7" cy="107.6" r="1.36" opacity="0.19"/>
+      <circle cx="233" cy="402.2" r="0.87" opacity="0.15"/>
+      <circle cx="724.2" cy="429.4" r="1.48" opacity="0.3"/>
+      <circle cx="741.1" cy="13.4" r="2.04" opacity="0.07"/>
+      <circle cx="537.9" cy="11.4" r="2.18" opacity="0.08"/>
+      <circle cx="613.5" cy="242.9" r="1.55" opacity="0.31"/>
+      <circle cx="488.9" cy="425.8" r="1.82" opacity="0.27"/>
+      <circle cx="266.3" cy="478.1" r="1.2" opacity="0.32"/>
+      <circle cx="241.3" cy="296.2" r="0.93" opacity="0.06"/>
+      <circle cx="645.5" cy="367.3" r="1.03" opacity="0.08"/>
+      <circle cx="794" cy="326.7" r="1.18" opacity="0.21"/>
+      <circle cx="511.6" cy="318.3" r="2.06" opacity="0.29"/>
+      <circle cx="715" cy="268.8" r="1.28" opacity="0.31"/>
+      <circle cx="423.7" cy="433.6" r="0.89" opacity="0.15"/>
+      <circle cx="675.8" cy="325.4" r="0.89" opacity="0.16"/>
+      <circle cx="623.9" cy="383.4" r="1.01" opacity="0.19"/>
+      <circle cx="285.3" cy="493" r="1.48" opacity="0.3"/>
+      <circle cx="22" cy="216.2" r="1.51" opacity="0.32"/>
+      <circle cx="25.1" cy="340.6" r="0.78" opacity="0.27"/>
+      <circle cx="279.5" cy="107.2" r="0.78" opacity="0.17"/>
+      <circle cx="282.9" cy="226.8" r="2.23" opacity="0.09"/>
+      <circle cx="594.3" cy="43.2" r="0.95" opacity="0.14"/>
+      <circle cx="687.5" cy="453.9" r="1.71" opacity="0.11"/>
+      <circle cx="784.6" cy="446.3" r="2.12" opacity="0.28"/>
+      <circle cx="543.1" cy="360" r="1.98" opacity="0.35"/>
+      <circle cx="674" cy="233.9" r="1" opacity="0.25"/>
+      <circle cx="363.4" cy="347.8" r="0.78" opacity="0.3"/>
+      <circle cx="575" cy="317.2" r="0.86" opacity="0.11"/>
+      <circle cx="506.2" cy="351.9" r="1.18" opacity="0.22"/>
+      <circle cx="474.2" cy="36.4" r="0.7" opacity="0.26"/>
+      <circle cx="107.6" cy="242.7" r="1.05" opacity="0.12"/>
+      <circle cx="316.2" cy="33.9" r="1.2" opacity="0.08"/>
+      <circle cx="316.8" cy="168.5" r="1.15" opacity="0.35"/>
+      <circle cx="587.9" cy="64.9" r="2.39" opacity="0.11"/>
+      <circle cx="629.8" cy="334.7" r="1.38" opacity="0.14"/>
+      <circle cx="3.4" cy="245.3" r="1.97" opacity="0.37"/>
+      <circle cx="324.5" cy="220.3" r="1.19" opacity="0.14"/>
+      <circle cx="687.6" cy="237.3" r="1.56" opacity="0.32"/>
+      <circle cx="194.3" cy="232.8" r="0.76" opacity="0.18"/>
+      <circle cx="61.4" cy="372.7" r="0.92" opacity="0.23"/>
+      <circle cx="583.4" cy="299.4" r="1.02" opacity="0.06"/>
+      <circle cx="625.4" cy="212.9" r="1.98" opacity="0.3"/>
+      <circle cx="520.2" cy="396.7" r="0.72" opacity="0.27"/>
+      <circle cx="44.8" cy="47.4" r="0.79" opacity="0.3"/>
+      <circle cx="352.4" cy="17.4" r="1.45" opacity="0.28"/>
+    </g>
+    <g fill="none" stroke="#C8B6FF" stroke-linecap="round">
+      <ellipse cx="400" cy="250" rx="288" ry="152" stroke-width="1.5" opacity="0.30" transform="rotate(15 400 250)"/>
+      <ellipse cx="400" cy="250" rx="231" ry="216" stroke-width="1.2" opacity="0.20" transform="rotate(59.5 400 250)"/>
+      <circle cx="400" cy="250" r="176" stroke-width="1" opacity="0.14"/>
+    </g>
+    <g transform="translate(400 250) scale(1.081)" stroke="#C8B6FF" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="3">
+  <path d="M-72 0 a72 46 0 0 1 144 0 a72 46 0 0 1 -144 0" opacity="0.9"/>
+  <circle cx="0" cy="0" r="24" opacity="0.95"/>
+  <circle cx="0" cy="0" r="9" fill="#C8B6FF" stroke="none"/>
+  <path d="M0 -84 v-18 M-62 -62 l-13 -13 M62 -62 l13 -13" opacity="0.5"/>
+</g>
+    </g>
+    <rect x="0" y="497" width="800" height="3" fill="#C8B6FF" opacity="0.45"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}Humanity Virtual Museum 2006-2046{% endblock %}
+{% block body %}
+<style>
+  body{font-family:system-ui,Arial,sans-serif;margin:2rem;line-height:1.5;color:#111;background:#f7f7f5}
+  main{max-width:980px;margin:0 auto;background:#fff;padding:2rem;border:1px solid #ddd}
+  h1{margin-top:0} code,pre{background:#f1f1f1;padding:.2rem .4rem;border-radius:4px}
+  pre{padding:1rem;overflow:auto} .muted{color:#555} a{color:#0b57a4}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{border:1px solid #ddd;padding:1rem;border-radius:6px;background:#fafafa}
+</style>
+<main>
+  <h1>Humanity Virtual Museum 2006-2046</h1>
+  <p class="muted">Explore the achievements that shaped humanity across two decades. Discover scientific, cultural, and technological milestones worldwide. Browse the same museum from your browser or directly from your terminal.</p>
+  <p><strong>Exhibitions available:</strong> {{ exhibitions_count }}</p>
+  <h2>Terminal quick start</h2>
+  <pre>curl {{ base_url }}/
+curl {{ base_url }}/exhibitions
+curl {{ base_url }}/exhibitions/1
+curl "{{ base_url }}/search?q=space"
+curl {{ base_url }}/help</pre>
+  <h2>Explore</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="{{ path('cli_exhibitions') }}">Exhibitions</a></h3><p>Browse the catalogue.</p></div>
+    <div class="card"><h3><a href="{{ path('cli_help') }}">Help</a></h3><p>All commands and examples.</p></div>
+    <div class="card"><h3><a href="{{ path('cli_search', {q:'AI'}) }}">Search</a></h3><p>Find achievements by keyword.</p></div>
+  </div>
+</main>
+{% endblock %}

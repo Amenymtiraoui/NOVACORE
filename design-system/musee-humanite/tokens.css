@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Musée de l'Humanité — Design Tokens (W3C DTCG -> variables CSS)
+   Source de vérité : assets/styles/tokens.css (celle-ci est chargée par le site)
+   Ambiance : musée de nuit — bleu profond + jaune
+   ========================================================================== */
+
+:root {
+
+  /* ==== PRIMITIVES ==== */
+  --color-nuit-950: #05090f;
+  --color-nuit-900: #0b1220;
+  --color-nuit-850: #101a2c;
+  --color-nuit-800: #16223a;
+  --color-nuit-700: #1e2e4d;
+  --color-nuit-600: #2b3f66;
+  --color-bleu-500: #3d6bd6;
+  --color-bleu-300: #7da9ff;
+  --color-bleu-100: #dbe7ff;
+  --color-jaune-500: #ffc845;
+  --color-jaune-400: #ffd979;
+  --color-jaune-200: #ffedb8;
+  --color-vert-400: #7be3c0;
+  --color-cyan-400: #86e1fc;
+  --color-violet-400: #c8b6ff;
+  --color-rose-400: #ff9ecd;
+  --color-orange-400: #ffb38a;
+  --color-citron-400: #d9f99d;
+  --color-rouge-400: #ff8a8a;
+  --color-rouge-600: #dc2626;
+  --color-blanc: #ffffff;
+  --color-ardoise-100: #f1f5f9;
+  --color-ardoise-300: #cbd5e1;
+  --color-ardoise-400: #a9b6cc;
+  --color-ardoise-500: #8494ad;
+  --color-noir: #000000;
+
+  /* ==== SEMANTIQUE ==== */
+  --color-background: var(--color-nuit-900);
+  --color-background-alt: var(--color-nuit-950);
+  --color-surface: var(--color-nuit-800);
+  --color-surface-raised: var(--color-nuit-700);
+  --color-surface-sunken: var(--color-nuit-850);
+  --color-foreground: var(--color-ardoise-100);
+  --color-foreground-muted: var(--color-ardoise-400);
+  --color-foreground-subtle: var(--color-ardoise-500);
+  --color-foreground-inverse: var(--color-nuit-900);
+  --color-primary: var(--color-bleu-500);
+  --color-on-primary: var(--color-blanc);
+  --color-secondary: var(--color-nuit-600);
+  --color-on-secondary: var(--color-blanc);
+  --color-accent: var(--color-jaune-500);
+  --color-on-accent: var(--color-nuit-900);
+  --color-accent-soft: rgba(255, 200, 69, 0.14);
+  --color-link: var(--color-bleu-300);
+  --color-link-hover: var(--color-jaune-400);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-ring: var(--color-jaune-400);
+  --color-muted: var(--color-nuit-850);
+  --color-muted-foreground: var(--color-ardoise-400);
+  --color-destructive: var(--color-rouge-400);
+  --color-on-destructive: var(--color-nuit-950);
+
+  --sante: var(--color-vert-400);
+  --climat: var(--color-cyan-400);
+  --espace: var(--color-violet-400);
+  --numerique: var(--color-rose-400);
+  --solidarite: var(--color-orange-400);
+  --hasard: var(--color-citron-400);
+
+  /* ==== TYPOGRAPHIE ==== */
+  --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-body: "Montserrat", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --font-size-4xl: 3rem;
+  --font-size-5xl: 3.75rem;
+
+  --line-height-tight: 1.2;
+  --line-height-base: 1.6;
+  --line-height-loose: 1.8;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-wide: 0.08em;
+
+  /* ==== ESPACEMENTS ==== */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* ==== RAYONS ==== */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* ==== OMBRES ==== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --shadow-accent: 0 8px 30px rgba(255, 200, 69, 0.18);
+
+  /* ==== MISE EN PAGE ==== */
+  --font-scale: 1;
+  --measure: 68ch;
+  --header-height: 72px;
+
+  /* ==== TRANSITIONS ==== */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ==== COUCHE 3 : COMPOSANTS ====
+   Jetons propres a chaque composant. Un composant ne reference que ces
+   jetons-la : on peut le reskiner sans toucher aux primitives ni aux
+   jetons semantiques. Regle du design system : aucun code hex dans un
+   composant, uniquement des jetons. ==== */
+:root {
+  --card-bg: var(--color-surface);
+  --card-border: var(--color-border);
+  --card-border-hover: var(--color-border-strong);
+  --card-radius: var(--radius-lg);
+  --card-media-ratio: 16 / 10;
+  --card-hover-lift: -3px;
+
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-radius: var(--radius-pill);
+  --badge-annee-bg: rgba(255, 255, 255, 0.1);
+  --badge-imagine-color: var(--color-violet-400);
+  --badge-imagine-bg: rgba(200, 182, 255, 0.12);
+  --badge-insolite-color: var(--color-jaune-400);
+  --badge-insolite-bg: rgba(255, 200, 69, 0.12);
+  --badge-source-color: var(--color-cyan-400);
+  --badge-source-bg: rgba(134, 225, 252, 0.12);
+  --badge-salle-mix: 14%;
+
+  --salle-accent-width: 4px;
+  --salle-accent-fallback: var(--color-bleu-300);
+
+  --page-head-border-width: 1px;
+  --page-head-accent-width: 4px;
+
+  --fiche-media-bg: var(--color-surface-sunken);
+  --fiche-media-ratio: 8 / 5;
+
+  --source-bg: var(--color-surface);
+  --source-border: var(--color-border);
+  --source-border-color: var(--color-cyan-400);
+  --source-border-color-fiction: var(--color-violet-400);
+  --source-accent-width: 4px;
+
+  --action-bg: linear-gradient(180deg, rgba(255, 200, 69, 0.08), transparent 60%), var(--color-surface);
+  --action-border-color: var(--color-accent);
+
+  --recit-index-size: 3rem;
+  --recit-index-bg: var(--color-surface-raised);
+  --recit-index-border: var(--color-accent);
+
+  --chip-bg: var(--color-surface-raised);
+  --chip-border: var(--color-border-strong);
+
+  --meta-color: var(--color-foreground-subtle);
+  --credits-color: var(--color-foreground-subtle);
+  --credits-size: var(--font-size-xs);
+
+  --empty-border: var(--color-border-strong);
+
+  --panel-accent-border: rgba(255, 200, 69, 0.45);
+  --panel-accent-bg: linear-gradient(180deg, rgba(255, 200, 69, 0.08), transparent 60%), var(--color-surface);
+
+  --fuzzy-blur: 9px;
+  --fuzzy-opacity: 0.65;
+}

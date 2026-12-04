@@ -1,0 +1,15 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}{{ exhibition.title }} - Museum{% endblock %}
+{% block body %}
+<style>body{font-family:system-ui,Arial,sans-serif;margin:2rem;background:#f7f7f5;color:#111}main{max-width:980px;margin:0 auto;background:#fff;padding:2rem;border:1px solid #ddd}.meta{color:#444}li{margin:.3rem 0}</style>
+<main>
+  <p><a href="{{ path('cli_exhibitions') }}">&larr; Back to exhibitions</a></p>
+  <h1>{{ exhibition.title }}</h1>
+  <p class="meta"><strong>Category:</strong> {{ exhibition.category }} | <strong>Period:</strong> {{ exhibition.period }} | <strong>ID:</strong> {{ exhibition.id }}</p>
+  <p>{{ exhibition.description }}</p>
+  <h2>Main achievements</h2>
+  <ul>{% for a in exhibition.achievements %}<li>{{ a }}</li>{% endfor %}</ul>
+  <h2>Related events / discoveries</h2>
+  <ul>{% for ev in exhibition.events %}<li>{{ ev }}</li>{% endfor %}</ul>
+</main>
+{% endblock %}

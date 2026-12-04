@@ -1,0 +1,56 @@
+{# Carte d'œuvre réutilisable (accueil, salle, œuvres liées).
+
+   Paramètre attendu : `oeuvre` (une entité App\Entity\Oeuvre).
+   Paramètre optionnel : `flou` (booléen) — ajoute l'état « souvenir voilé »
+   à la carte, pour la page des souvenirs du futur.
+
+   La couleur de la salle est exposée via la variable CSS `--salle-color`,
+   ce qui permet aux composants de s'adapter sans dupliquer les couleurs
+   en dur dans le CSS. #}
+{% set couleur = oeuvre.salle and oeuvre.salle.couleur matches '/^#[0-9A-Fa-f]{6}$/' ? oeuvre.salle.couleur : '#7DA9FF' %}
+{% set enVoile = flou|default(false) %}
+
+<article class="mh-card mh-oeuvre-carte{% if enVoile %} mh-fuzzy{% endif %}"
+         style="--salle-color: {{ couleur }}"
+         {%- if enVoile %} data-souvenirs-target="memory" data-slug="{{ oeuvre.slug }}"{% endif %}>
+    <div class="mh-card__media">
+        {% if oeuvre.image %}
+            <img src="{{ asset(oeuvre.image) }}"
+                 alt="{{ oeuvre.texteAlternatif }}"
+                 width="320"
+                 height="200"
+                 loading="lazy"
+                 decoding="async">
+        {% endif %}
+        <span class="mh-badge mh-badge--annee mh-flou-badge">{{ oeuvre.annee }}</span>
+    </div>
+
+    <div class="mh-card__body">
+        <p class="mh-oeuvre-carte__badges">
+            {% if oeuvre.imagine %}
+                <span class="mh-badge mh-badge--imagine">Imaginé</span>
+            {% endif %}
+            {% if oeuvre.insolite %}
+                <span class="mh-badge mh-badge--insolite">Insolite</span>
+            {% endif %}
+            {% if oeuvre.salle %}
+                <span class="mh-badge mh-badge--salle">{{ oeuvre.salle.nom }}</span>
+            {% endif %}
+            {% if enVoile %}
+                <span class="mh-badge mh-badge--voile" data-souvenirs-target="memory-badge">Souvenir voilé</span>
+            {% endif %}
+        </p>
+
+        <h3 class="mh-card__title">
+            <a href="{{ path('app_oeuvre', {slug: oeuvre.slug}) }}">{{ oeuvre.titre }}</a>
+        </h3>
+
+        <p class="mh-card__text">{{ oeuvre.resume }}</p>
+
+        <div class="mh-card__footer">
+            <span class="mh-meta">{{ oeuvre.type.label }}</span>
+            <span class="mh-meta">{{ oeuvre.origine.label }}</span>
+            <span class="mh-meta mh-meta--auteur">{{ oeuvre.auteur }}</span>
+        </div>
+    </div>
+</article>
