@@ -18,17 +18,6 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
-        exclude:
-            - '../src/Data/'                # fichiers de données : ce ne sont pas des classes
-            - '../src/DataFixtures/data/'   # fichiers de données : ce ne sont pas des classes
-            - '../src/Entity/'              # les entités sont gérées par Doctrine
-            - '../src/Enum/'                # les énumérations ne sont pas instanciables
-            - '../src/Kernel.php'
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
-
-    # Les illustrations SVG sont ecrites dans public/media, a la racine du projet.
-    App\Service\Illustrationneur:
-        arguments:
-            $dossierCible: '%kernel.project_dir%/public/media'

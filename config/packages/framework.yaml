@@ -2,9 +2,6 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
-    # La langue par défaut est définie dans translation.yaml (default_locale: fr),
-    # ce fichier étant chargé avant translation.yaml.
-
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 

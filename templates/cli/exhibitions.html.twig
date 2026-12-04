@@ -1,0 +1,30 @@
+﻿{% extends 'base.html.twig' %}
+{% block title %}Exhibitions - Museum{% endblock %}
+{% block body %}
+<style>body{font-family:system-ui,Arial,sans-serif;margin:2rem;background:#f7f7f5;color:#111}main{max-width:980px;margin:0 auto;background:#fff;padding:2rem;border:1px solid #ddd}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.5rem;text-align:left}form{margin:1rem 0;display:flex;gap:.5rem;flex-wrap:wrap}input{padding:.4rem} .muted{color:#555}</style>
+<main>
+  <h1>Exhibitions</h1>
+  <form method="get" action="{{ path('cli_exhibitions') }}">
+    <label>Category <input name="category" value="{{ category|default('') }}" placeholder="Science"></label>
+    <label>Year <input name="year" value="{{ year|default('') }}" placeholder="2025"></label>
+    <button type="submit">Filter</button>
+  </form>
+  {% if exhibitions is empty %}
+    <p>No exhibitions found.</p>
+  {% else %}
+    <table>
+      <tr><th>ID</th><th>Title</th><th>Category</th><th>Period</th><th>Description</th></tr>
+      {% for e in exhibitions %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td><a href="{{ path('cli_exhibition_detail', {id:e.id}) }}">{{ e.title }}</a></td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.period }}</td>
+        <td class="muted">{{ e.shortDescription }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+  <p><a href="{{ path('cli_home') }}">Home</a> | <a href="{{ path('cli_help') }}">Help</a></p>
+</main>
+{% endblock %}

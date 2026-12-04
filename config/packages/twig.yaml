@@ -1,9 +1,5 @@
 twig:
     file_name_pattern: '*.twig'
-    # Thème de formulaire du musée : libellés, aides et erreurs portent les
-    # classes du design system et les attributs ARIA de la page « À propos ».
-    form_themes:
-        - 'form/_theme.html.twig'
 
 when@test:
     twig:
